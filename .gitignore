@@ -6,3 +6,4 @@
 !icons/*.png
 *.musicxml
 *.mxl
+!noter/manskenssonaten-original.musicxml

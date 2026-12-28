@@ -78,7 +78,7 @@ main p{margin:0 0 14px;max-width:62ch}
 @media(min-width:900px){#score{--s:1.25}}
 </style></head><body>
 <section id="load" hidden style="max-width:560px;margin:0 auto;padding:40px 16px">
-<h2>Öppna dina noter</h2><p>Välj en notfil i formatet MusicXML (.musicxml, .xml eller .mxl). Appen ritar noterna själv. Filen sparas bara här på enheten och skickas ingenstans.</p>
+<h2>Välj en låt</h2><p>Beethovens original av Månskenssonaten, första satsen, följer med appen.</p><button id="med" style="width:100%;min-height:52px;margin-bottom:24px">Öppna Månskenssonaten</button><p>Du kan också välja en egen notfil i formatet MusicXML (.musicxml, .xml eller .mxl). Appen ritar noterna själv. Filen sparas bara här på enheten och skickas ingenstans.</p>
 <label class="nf">Välj notfil<input type="file" class="fil"></label><button class="inst" hidden style="width:100%;margin-top:12px">Lägg appen på hemskärmen</button><p class="le" role="alert" style="margin-top:14px"></p></section>
 <section id="stage" hidden>
 <header><h1><button id="tb" aria-haspopup="dialog" aria-label="Byt låt"><span id="ti"></span></button></h1><button id="toplan">Övningsplan</button></header>
@@ -116,7 +116,7 @@ main p{margin:0 0 14px;max-width:62ch}
 <h2>Pianoörat</h2>
 <p>Koppla ett digitalpiano till telefonen med USB och välj Pianoörat. Spela avsnittet i ditt eget tempo. När du är klar markeras fel och missade toner i notbilden, och du får en sak att öva på.</p>
 <p>Örat hör toner, rytm, jämnhet och balans mellan händerna. Det bedömer inte frasering eller uttryck.</p>
-<p style="color:var(--dim);font-size:15px">Noterna ritas med <a href="verovio/LICENS.txt" style="color:inherit">Verovio</a> (LGPL-3.0).</p>
+<p style="color:var(--dim);font-size:15px">Noterna ritas med <a href="verovio/LICENS.txt" style="color:inherit">Verovio</a> (LGPL-3.0). Månskenssonaten (original): avskrift av Stewart Holmes, <a href="noter/LICENS.txt" style="color:inherit">Mutopia, CC BY-SA 2.5</a>, med ändringar.</p>
 </main>
 <script>
 const MOON=[
@@ -536,21 +536,27 @@ async function musicxml(xml,filename){
   return{v:2,id,titel,not:typeof plan?.note==="string"?plan.note:"",parts:ok?plan.parts.map(p=>[p[0],p[1],p[2],typeof p[3]==="string"?p[3]:""]):auto,IMG,
     D:{notes:ord.map(i=>notes[i]),xy:ord.map(i=>[f1(xy[i][0]),f1(xy[i][1]-pages[xy[i][2]].top+up)]),x:x.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,f1(v)]))),sys:sys.map(s=>({...s,w:f1(s.w),bl:s.bl.map(f1)})),bars,gr,end,H:f1(H),bpm:hasTempo&&tempo>10&&tempo<400?Math.round(tempo):90,upp}}}
 
+/* originalet följer med appen. Höj rev när filen ändras, så ritas en sparad kopia om. Markeringarna ligger för sig och påverkas inte */
+const MED={id:"mansken-original",titel:"Månskenssonaten (original)",fil:"noter/manskenssonaten-original.musicxml",rev:1};
+async function inbyggd(){let r;try{r=await fetch(MED.fil)}catch{}if(!r?.ok)throw new Fel("Låten kunde inte hämtas. Den behöver nät första gången.");const p=await musicxml(await r.text(),MED.fil);p.rev=MED.rev;await put(p,"p:"+p.id);return p}
+async function valjInbyggd(){if(busy)return;busy=true;tell("Ritar noterna…");await new Promise(r=>setTimeout(r,60));
+  try{const p=await inbyggd();await put(p.id,"nu");scrollTo(0,0);location.reload()}catch(e){busy=false;tell(e instanceof Fel?e.message:"Låten gick inte att öppna.");if(!(e instanceof Fel))console.error(e)}}
+el("med").onclick=valjInbyggd;
 let busy=false;
 async function load(f){if(!f||busy)return;busy=true;tell("Ritar noterna…");await new Promise(r=>setTimeout(r,60));
   try{if(f.size>3e7)throw new Fel("Filen är för stor.");const b=await f.arrayBuffer(),u=new Uint8Array(b);let p;
     if(u[0]===80&&u[1]===75)p=await musicxml(text(await unzip(b)),f.name);
     else{const t=text(b).replace(/^\uFEFF/,"").trimStart();if(t[0]==="{"){let o;try{o=JSON.parse(t)}catch{}if(!legacy(o))throw new Fel("Det där är inte en notfil i MusicXML.");p=upgrade(o)}else if(t[0]==="<")p=await musicxml(t,f.name);else throw new Fel("Det där är inte en notfil i MusicXML. Välj en fil som slutar på .musicxml, .xml eller .mxl.")}
-    try{await put(p,"p:"+p.id);await put(p.id,"nu")}catch{throw new Fel("Noterna kunde inte sparas på enheten. Kontrollera att det finns ledigt utrymme.")}
+    p.rev="egen";try{await put(p,"p:"+p.id);await put(p.id,"nu")}catch{throw new Fel("Noterna kunde inte sparas på enheten. Kontrollera att det finns ledigt utrymme.")}
     scrollTo(0,0);location.reload()}
   catch(e){busy=false;tell(e instanceof Fel?e.message:"Filen gick inte att öppna.");if(!(e instanceof Fel))console.error(e)}}
 all(".fil").forEach(i=>i.addEventListener("change",()=>{const f=i.files[0];i.value="";load(f)}));
 
-async function list(now){const ps=[];for(const k of(await db("readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith("p:")))ps.push(await get(k));ps.sort((a,b)=>a.titel.localeCompare(b.titel,"sv"));const ul=el("pcs");ul.textContent="";
+async function list(now){const ps=[];for(const k of(await db("readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith("p:")))ps.push(await get(k));if(!ps.some(p=>p.id===MED.id))ps.push({id:MED.id,titel:MED.titel,ny:true});ps.sort((a,b)=>a.titel.localeCompare(b.titel,"sv"));const ul=el("pcs");ul.textContent="";
   for(const p of ps){const li=document.createElement("li"),b=document.createElement("button"),t=document.createElement("b"),i=document.createElement("span");b.className="lat";t.textContent=p.titel;
-    i.textContent=[p.id===now?"Öppen nu":"",p.D.bars.length-(p.D.upp?1:0)+" takter",/Arrangemang: [^.]+/.exec(p.not)?.[0]].filter(Boolean).join(" · ");b.append(t,i);li.append(b);
+    i.textContent=[p.id===now?"Öppen nu":"",p.D&&p.D.bars.length-(p.D.upp?1:0)+" takter",p.id===MED.id&&"Följer med appen",/Arrangemang: [^.]+/.exec(p.not)?.[0]].filter(Boolean).join(" · ");b.append(t,i);li.append(b);
     if(p.id===now){b.setAttribute("aria-current","true");b.onclick=()=>el("songs").close()}
-    else{b.onclick=async()=>{await put(p.id,"nu");scrollTo(0,0);location.reload()};
+    else{b.onclick=p.ny?valjInbyggd:async()=>{await put(p.id,"nu");scrollTo(0,0);location.reload()};if(p.id===MED.id){ul.append(li);continue}
       const x=document.createElement("button");x.textContent="Ta bort";x.setAttribute("aria-label","Ta bort "+p.titel);x.onclick=async()=>{if(x.dataset.sure){await del("p:"+p.id);list(now)}else{x.dataset.sure=1;x.textContent="Säker?";setTimeout(()=>{delete x.dataset.sure;x.textContent="Ta bort"},4000)}};li.append(x)}
     ul.append(li)}}
 el("sx").onclick=()=>el("songs").close();el("songs").addEventListener("click",e=>{if(e.target===el("songs")){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)e.target.close()}});
@@ -558,6 +564,7 @@ async function start(){let p=null;try{let n=await get("nu");
     if(legacy(n)){p=upgrade(n);await put(p,"p:"+p.id);await put(p.id,"nu")}else if(typeof n==="string")p=await get("p:"+n);
     if(!p){const k=(await db("readonly",s=>s.getAllKeys())).find(k=>String(k).startsWith("p:"));if(k)p=await get(k)}}catch(e){console.error(e)}
   if(!p){el("load").hidden=false;return}
+  if(p.id===MED.id&&p.rev!==MED.rev&&p.rev!=="egen")try{p=await Promise.race([inbyggd(),new Promise((_,no)=>setTimeout(()=>no(new Fel("för långsamt")),12000))])}catch(e){console.warn(e.message)}
   el("stage").hidden=el("plan").hidden=false;document.title=p.titel+" – Övningspiano";
   main({...p,IMG:p.IMG.map(s=>s[0]==="<"?URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})):s)});list(p.id)}
 let ask=null;const inst=v=>document.querySelectorAll(".inst").forEach(b=>b.hidden=!v);
