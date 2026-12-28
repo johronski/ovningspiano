@@ -24,7 +24,7 @@ button:disabled{opacity:.4}
 #stage{min-height:max(100%,620px);display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:10px;padding:8px 16px}
 h1{font:500 22px/1.1 Spectral,Georgia,serif;margin:0;flex:1}
-#score{position:relative;overflow-x:auto;overflow-y:hidden;background:#fff;flex:none;height:calc(223.8px*var(--s));--s:.92}
+#score{position:relative;overflow-x:auto;overflow-y:hidden;background:#fff;flex:none;height:calc(var(--H,223.8)*1px*var(--s));--s:.92}
 #strip{position:relative;height:100%}
 .sys{position:absolute;top:0;height:100%;background-repeat:no-repeat}
 .m{position:absolute;top:0;height:100%;min-height:0;border:0;border-radius:0;background:none;padding:0}
@@ -66,6 +66,8 @@ main p{margin:0 0 14px;max-width:62ch}
 .part h3{margin:0;font-size:20px;line-height:1.2}.part h3 span{color:var(--dim);font-weight:400}
 .part .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .part p{margin:6px 0 10px;color:var(--dim)}
+.pcs{list-style:none;margin:0 0 12px;padding:0}.pcs li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.pcs b{flex:1;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.nf{display:flex;justify-content:center;min-height:52px;background:var(--ink);color:#0e2a32;font-weight:700;border-radius:8px;cursor:pointer}.nf:focus-within{outline:3px solid var(--ink);outline-offset:2px}.nf input{position:absolute;opacity:0;width:1px;height:1px}
 .marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .marks button{padding:0 4px;background:none}
 .marks [aria-pressed=true]{background:var(--l);border-color:var(--l)}
@@ -73,11 +75,10 @@ main p{margin:0 0 14px;max-width:62ch}
 @media(min-width:900px){#score{--s:1.25}}
 </style></head><body>
 <section id="load" hidden style="max-width:560px;margin:0 auto;padding:40px 16px">
-<h2>Öppna dina noter</h2><p>Välj notfilen som du har sparat på telefonen. Den sparas bara i den här webbläsaren och skickas ingenstans.</p>
-<label for="nf" style="display:flex;justify-content:center;min-height:52px;background:var(--ink);color:#0e2a32;font-weight:700;border-radius:8px;cursor:pointer">Välj notfil</label>
-<input type="file" id="nf" style="position:absolute;opacity:0;width:1px;height:1px"><button class="inst" hidden style="width:100%;margin-top:12px">Lägg appen på hemskärmen</button><p id="le" role="alert" style="margin-top:14px"></p></section>
+<h2>Öppna dina noter</h2><p>Välj en notfil i formatet MusicXML (.musicxml, .xml eller .mxl). Appen ritar noterna själv. Filen sparas bara här på enheten och skickas ingenstans.</p>
+<label class="nf">Välj notfil<input type="file" class="fil"></label><button class="inst" hidden style="width:100%;margin-top:12px">Lägg appen på hemskärmen</button><p class="le" role="alert" style="margin-top:14px"></p></section>
 <section id="stage" hidden>
-<header><h1>Månskenssonaten</h1><button id="toplan">Övningsplan</button></header>
+<header><h1 id="ti"></h1><button id="toplan">Övningsplan</button></header>
 <div id="score" tabindex="0" aria-label="Notbild"><div id="strip"><div id="cur"></div></div></div>
 <div id="fall"><canvas id="cv" aria-label="Fallande noter och klaviatur"></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="res" hidden aria-live="polite"></div>
@@ -88,6 +89,7 @@ main p{margin:0 0 14px;max-width:62ch}
  <div class="row"><input id="bpm" type="range" min="16" max="72" step="1" aria-label="Tempo"><output id="bo" for="bpm"></output><button id="back" hidden>Tillbaka</button><button id="demo" hidden>Visa exempel</button><button id="go">Spela</button><button id="midi" hidden>Anslut piano</button></div>
  <details><summary>Fler inställningar</summary>
   <button class="inst" hidden style="width:100%;margin-bottom:6px">Lägg appen på hemskärmen</button>
+  <button id="byt" style="width:100%;margin-bottom:6px">Byt stycke eller öppna ett nytt</button>
   <button id="mic" hidden style="width:100%;margin-bottom:6px">Lyssna med mikrofonen</button>
   <label>Ljud <select id="snd"><option value="all">Båda händerna</option><option value="mine">Bara handen jag övar</option><option value="other">Bara andra handen</option><option value="none">Inga toner</option></select></label>
   <label><input type="checkbox" id="met">Metronom</label>
@@ -102,15 +104,18 @@ main p{margin:0 0 14px;max-width:62ch}
 <p>Notbladet skriver B för den ton som på svenska ofta heter H. B♯ är samma tangent som C, och E♯ samma som F.</p>
 <div class="row" style="margin-bottom:18px"><button id="pick">Välj avsnitt åt mig</button><span id="save"></span></div>
 <div id="parts"></div>
-<p style="border-top:1px solid var(--line);padding-top:16px">Noterna slutar vid takt 57. Slutet av satsen finns inte med. Arrangemang: Cadu Barcelos.</p>
+<p id="pnote" style="border-top:1px solid var(--line);padding-top:16px"></p>
+<h2 id="stycken">Stycken</h2>
+<p>Öppna fler stycken som MusicXML. Noterna sparas bara här på enheten.</p>
+<ul class="pcs" id="pcs"></ul>
+<label class="nf">Öppna en notfil<input type="file" class="fil"></label><p class="le" role="alert" style="margin-top:14px"></p>
 <h2>Pianoörat</h2>
 <p>Koppla ett digitalpiano till telefonen med USB och välj Pianoörat. Spela avsnittet i ditt eget tempo. När du är klar markeras fel och missade toner i notbilden, och du får en sak att öva på.</p>
 <p>Örat hör toner, rytm, jämnhet och balans mellan händerna. Det bedömer inte frasering eller uttryck.</p>
+<p style="color:var(--dim);font-size:15px">Noterna ritas med <a href="verovio/LICENS.txt" style="color:inherit">Verovio</a> (LGPL-3.0).</p>
 </main>
 <script>
-function main(D,IMG){
-const $=i=>document.getElementById(i),BAR=48;
-const PARTS=[
+const MOON=[
 [1,5,"Inledningen","Högerhanden bryter ett ackord i taget. Tryck först ner varje triol som ett helt ackord, så ser du att bara en eller två toner byts mellan greppen."],
 [5,9,"Melodin börjar","Vänster hand tar över triolerna. Melodins korta ton kommer precis efter triolens sista ton, inte samtidigt."],
 [10,15,"Mörkare färg","I takt 10–13 går basen stegvis nedåt: E, D, C, B, A♯ och tillbaka till B. Öva bara bastonerna först, så sitter resten lättare."],
@@ -123,36 +128,45 @@ const PARTS=[
 [42,46,"Melodin återkommer","Takt 43–45 är samma som takt 6–8. Kan du dem har du nästan hela avsnittet."],
 [46,51,"Ljusare, sedan tillbaka","Takt 46 och 47 vilar på E och D♯ i basen. I takt 50 hoppar vänsterhanden från F♯ till G♯ längst ner."],
 [51,57,"Mot slutet","Melodin i takt 52–54 är den från takt 16–18, ett helt tonsteg högre. I takt 54 vandrar vänsterhanden ner och upp igen."]];
+// p: {id,titel,not,parts,D,IMG}. D.bars: [starttick, slagets längd] per takt, tolv tickar per fjärdedel
+function main(p){
+const $=i=>document.getElementById(i),D=p.D,IMG=p.IMG,PARTS=p.parts,ESC=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),KEY=p.id==="mansken"?"mansken":"ovning-"+p.id;
+const BS=D.bars.map(b=>b[0]),NB=BS.length,END=D.end;BS.push(END);
+const r3=t=>Math.round(t*1000)/1000,bar=t=>{let a=0,b=NB-1;while(a<b){const m=a+b+1>>1;if(BS[m]<=t+1e-6)a=m;else b=m-1}return a+1},beat=m=>D.bars[Math.max(0,Math.min(NB,m)-1)][1],lbl=m=>m-(D.upp?1:0);
+const inBar=(t,m)=>String(r3(t-BS[m])),partOf=m=>Math.max(0,PARTS.findIndex(q=>m>=q[0]&&m<=q[1]));
+const beatAt=t=>{const m=bar(t),b=beat(m);return BS[m-1]+Math.floor((t-BS[m-1])/b+1e-6)*b};
+const U=12/D.bars[0][1],FULL=D.bpm,LOB=Math.min(16,Math.round(FULL/4)),HIB=Math.round(FULL*1.2);
+$("ti").textContent=p.titel;$("pnote").textContent=p.not||"";$("pnote").hidden=!p.not;score_h();function score_h(){$("score").style.setProperty("--H",D.H);const b=innerWidth>=900?1.25:.92;$("score").style.setProperty("--s",Math.max(b*.68,Math.min(b,b*234/D.H)).toFixed(3))}addEventListener("resize",score_h);
 const MARKS=["Vänster","Höger","Ihop","I tempo"];
 // noter: [tick, längd, midi, namn, hand]
 const N=D.notes,X=D.x,SYS=D.sys;
-const st={part:0,from:1,to:5,hand:"R",mode:"P",bpm:36,snd:"all",met:false,up:false,marks:{},drag:false,midi:false,hist:{}};
-const store={get(){try{return JSON.parse(localStorage.getItem("mansken")||"{}")}catch{return{}}},put(){try{localStorage.setItem("mansken",JSON.stringify(st))}catch{}}};
+const st={part:0,from:PARTS[0][0],to:PARTS[0][1],hand:N.some(n=>n[4]==="L")?"R":"B",mode:"P",bpm:Math.round(FULL*.6),snd:"all",met:false,up:false,marks:{},drag:false,midi:false,hist:{}};
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch{return{}}},put(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}};
 const old=store.get();for(const k in st)if(typeof old[k]===typeof st[k])st[k]=old[k];
-if(!PARTS[st.part])st.part=0;
-let pos=(st.from-1)*BAR,playing=false,ac,master,anchors=[],evs=[],ei=0,last,timer,steps=[],si=0;
-const mine=n=>st.hand==="B"||n[4]===st.hand,t0=()=>(st.from-1)*BAR,t1=()=>st.to*BAR;
+if(!PARTS[st.part])st.part=0;if(!(st.from>=1&&st.to<=NB&&st.from<=st.to))[st.from,st.to]=PARTS[st.part];st.bpm=Math.max(LOB,Math.min(HIB,st.bpm));$("bpm").min=LOB;$("bpm").max=HIB;
+let pos=BS[st.from-1],playing=false,ac,master,anchors=[],evs=[],ei=0,last,timer,steps=[],si=0;
+const mine=n=>st.hand==="B"||n[4]===st.hand,t0=()=>BS[st.from-1],t1=()=>BS[st.to];
 
 /* notbild */
-const strip=$("strip"),score=$("score");let S=1,off=[];
+const strip=$("strip"),score=$("score");let S=1,off=[];const SOF=[];SYS.forEach((s,i)=>{for(let k=0;k<s.n;k++)SOF[s.a-1+k]=i});
 function layScore(){
   S=parseFloat(getComputedStyle(score).getPropertyValue("--s"))||1;let x=0;off=[];
   strip.querySelectorAll(".sys,.m,.mk").forEach(e=>e.remove());let h="";
   SYS.forEach((s,i)=>{const a=0,w=s.w;off.push(x);
     h+=`<div class="sys" style="left:${x*S}px;width:${w*S}px;background-image:url(${IMG[i]});background-size:100% 100%"></div>`;
-    for(let k=0;k<3;k++){const l=k?s.bl[k]:a,r=s.bl[k+1];h+=`<button class="m" data-m="${s.a+k}" tabindex="-1" aria-label="Takt ${s.a+k}" style="left:${(x+l-a)*S}px;width:${(r-l)*S}px"></button>`}
+    for(let k=0;k<s.n;k++){const l=k?s.bl[k]:a,r=s.bl[k+1];h+=`<button class="m" data-m="${s.a+k}" tabindex="-1" aria-label="Takt ${lbl(s.a+k)}" style="left:${(x+l-a)*S}px;width:${(r-l)*S}px"></button>`}
     x+=w});
   strip.style.width=x*S+"px";$("cur").insertAdjacentHTML("beforebegin",h);dimBars()}
 const dimBars=()=>strip.querySelectorAll(".m").forEach(b=>b.classList.toggle("out",+b.dataset.m<st.from||+b.dataset.m>st.to));
-function xAt(p){p=Math.max(t0(),Math.min(p,t1()-.01));const m=Math.floor(p/BAR),q=p-m*BAR,s=Math.floor(m/3),T=X[m],ks=Object.keys(T).map(Number);
-  let i=ks.length-1;while(i>0&&ks[i]>q)i--;const a=T[ks[i]],nx=i<ks.length-1,b=nx?T[ks[i+1]]:SYS[s].bl[m%3+1],k2=nx?ks[i+1]:BAR;
+function xAt(p){p=Math.max(t0(),Math.min(p,t1()-.01));const m=bar(p)-1,q=p-BS[m],s=SOF[m],T=X[m],ks=Object.keys(T).map(Number).sort((a,b)=>a-b);
+  let i=ks.length-1;while(i>0&&ks[i]>q)i--;const a=T[ks[i]],nx=i<ks.length-1,b=nx?T[ks[i+1]]:SYS[s].bl[m+2-SYS[s].a],k2=nx?ks[i+1]:BS[m+1]-BS[m];
   return(a+(st.mode==="S"?0:Math.max(0,(q-ks[i])/(k2-ks[i])*(b-a)))+off[s])*S}
-let userScroll=0;for(const e of["pointerdown","wheel"])score.addEventListener(e,()=>userScroll=Date.now(),{passive:true});
-strip.addEventListener("click",e=>{const m=+e.target.dataset?.m;if(!m)return;const x=(e.clientX-strip.getBoundingClientRect().left)/S-off[Math.floor((m-1)/3)];if(drag){cancelAnimationFrame(fling);settle()}stop();
-  if(m<st.from||m>st.to){st.part=PARTS.findIndex(q=>m>=q[0]&&m<=q[1]);[st.from,st.to]=PARTS[st.part];isCustom=false;range((m-1)*BAR)}
+const LOW=Math.min(...N.map(n=>n[2])),HIGH=Math.max(...N.map(n=>n[2]));let userScroll=0;for(const e of["pointerdown","wheel"])score.addEventListener(e,()=>userScroll=Date.now(),{passive:true});
+strip.addEventListener("click",e=>{const m=+e.target.dataset?.m;if(!m)return;const x=(e.clientX-strip.getBoundingClientRect().left)/S-off[SOF[m-1]];if(drag){cancelAnimationFrame(fling);settle()}stop();
+  if(m<st.from||m>st.to){st.part=partOf(m);[st.from,st.to]=PARTS[st.part];isCustom=false;range(BS[m-1])}
   const T=X[m-1];let best=null;
-  for(const k in T){const t=(m-1)*BAR+ +k;if(st.mode==="S"&&!steps.includes(t))continue;const d=Math.abs(T[k]-x);if(!best||d<best[0])best=[d,t]}
-  pos=best?best[1]:(m-1)*BAR;syncStep();got=new Set;stepAt=performance.now();userScroll=Date.now();draw()});
+  for(const k in T){const t=r3(BS[m-1]+ +k);if(st.mode==="S"&&!steps.includes(t))continue;const d=Math.abs(T[k]-x);if(!best||d<best[0])best=[d,t]}
+  pos=best?best[1]:BS[m-1];syncStep();got=new Set;stepAt=performance.now();userScroll=Date.now();draw()});
 
 /* klaviatur och fallande noter */
 const cv=$("cv"),g=cv.getContext("2d");let W=0,H=0,PPT=5,drag=null,keys=[],kx={};
@@ -172,7 +186,7 @@ function draw(){
   g.fillStyle="#0e2a32";g.fillRect(0,0,W,H);
   g.strokeStyle="#1a434e";g.lineWidth=1;for(const m in kx)if(m%12===0){g.beginPath();g.moveTo(kx[m][0],0);g.lineTo(kx[m][0],F);g.stroke()}
   g.fillStyle="#b4c8c6";g.font='14px "Alegreya Sans",sans-serif';g.textAlign="left";g.textBaseline="alphabetic";
-  for(let b=Math.ceil(pos/BAR)*BAR;b<pos+F/ppt;b+=BAR){if(b<0||b>=57*BAR||!drag&&(b<t0()||b>=t1()))continue;const y=F-(b-pos)*ppt;g.strokeStyle="#38626c";g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.fillText("Takt "+(b/BAR+1),4,y-4)}
+  for(let q=bar(pos)-1;q<NB&&BS[q]<pos+F/ppt;q++){const b=BS[q];if(b<pos||!drag&&(b<t0()||b>=t1()))continue;const y=F-(b-pos)*ppt;g.strokeStyle="#38626c";g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.fillText("Takt "+lbl(q+1),4,y-4)}
   const on={},step=st.mode==="S"&&steps[si]!==undefined?steps[si]:null;
   for(const pass of[0,1])for(const n of N){const[t,d,m,nm,h]=n;const out=t<t0()||t>=t1();if(t+d<=pos||t>pos+F/ppt||out&&!drag||!kx[m])continue;const me=mine(n)&&!out;if(me!==!!pass)continue;
     const[x,w]=kx[m],y=F-(t+d-pos)*ppt,y2=Math.min(F,F-(t-pos)*ppt),top=Math.max(y,-9);
@@ -209,25 +223,25 @@ const vol=n=>(n[4]==="R"&&n[1]>8||n[1]===3||n[1]===9?.3:.19);
 
 /* spela med */
 const spt=()=>60/st.bpm/12;
-function build(a){evs=[];for(const n of N)if(n[0]>=a&&n[0]<t1())evs.push([n[0],n]);for(let b=Math.ceil(a/12)*12;b<t1();b+=12)evs.push([b,null]);evs.sort((p,q)=>p[0]-q[0]);ei=0}
+function build(a){evs=[];for(const n of N)if(n[0]>=a&&n[0]<t1())evs.push([n[0],n]);for(let m=bar(a);m<=st.to;m++)for(let b=BS[m-1];b<BS[m]-1e-6;b+=beat(m))if(b>=a-1e-6)evs.push([b,null]);evs.sort((p,q)=>p[0]-q[0]);ei=0}
 function play(){
   if(drag){cancelAnimationFrame(fling);settle()}audio();if(pos<t0()||pos>=t1()-1)pos=t0();userScroll=0;build(pos);
-  const s=ac.currentTime+.12;for(let i=0;i<4;i++)click(s+i*12*spt(),!i);
-  last={time:s,tick:pos-48};anchors=[{...last,spt:spt()}];playing=true;ui();timer=setInterval(sched,25);sched();requestAnimationFrame(loop);
+  const s=ac.currentTime+.12;const bt=beat(bar(pos)),bm=bar(pos);let cn=Math.max(1,Math.round((BS[bm]-BS[bm-1])/bt));if(cn<3)cn=cn===1?3:4;for(let i=0;i<cn;i++)click(s+i*bt*spt(),!i);
+  last={time:s,tick:pos-cn*bt};anchors=[{...last,spt:spt()}];playing=true;ui();timer=setInterval(sched,25);sched();requestAnimationFrame(loop);
   try{navigator.wakeLock?.request("screen").then(w=>lock=w,()=>{})}catch{}}
 let lock;
 function sched(){
   while(playing){
     if(ei>=evs.length){const e=last.time+(t1()-last.tick)*spt();if(e>ac.currentTime+.2)return;
-      if(st.up&&st.bpm<72){st.bpm=Math.min(72,st.bpm+2);showBpm();store.put()}
+      if(st.up&&st.bpm<HIB){st.bpm=Math.min(HIB,st.bpm+2);showBpm();store.put()}
       last={time:e,tick:t0()};anchors.push({...last,spt:spt()});build(t0());continue}
     const[t,n]=evs[ei],w=last.time+(t-last.tick)*spt();if(w>ac.currentTime+.2)return;
-    if(w>ac.currentTime-.05){if(n){if(heard(n))tone(n[2],Math.max(w,ac.currentTime),n[1]*spt(),vol(n))}else if(st.met)click(Math.max(w,ac.currentTime),t%BAR===0)}
+    if(w>ac.currentTime-.05){if(n){if(heard(n))tone(n[2],Math.max(w,ac.currentTime),n[1]*spt(),vol(n))}else if(st.met)click(Math.max(w,ac.currentTime),BS.includes(t))}
     last={time:w,tick:t};ei++}}
 function loop(){if(!playing)return;const c=ac.currentTime;while(anchors.length>1&&anchors[1].time<=c)anchors.shift();const a=anchors[0];pos=Math.min(t1(),a.tick+(c-a.time)/a.spt);draw();requestAnimationFrame(loop)}
-function stop(){if(!playing)return;playing=false;clearInterval(timer);hush();lock?.release?.();lock=null;pos=Math.max(t0(),Math.min(pos,t1()-1));pos=Math.floor(pos/12)*12;ui();draw()}
+function stop(){if(!playing)return;playing=false;clearInterval(timer);hush();lock?.release?.();lock=null;pos=Math.max(t0(),Math.min(pos,t1()-1));pos=beatAt(pos);ui();draw()}
 function setBpm(v){st.bpm=v;if(playing){anchors.push({...last,spt:spt()})}showBpm();store.put()}
-const showBpm=()=>{$("bpm").value=st.bpm;$("bo").textContent=st.bpm+" av 60"};
+const showBpm=()=>{$("bpm").value=st.bpm;$("bo").textContent=Math.round(st.bpm*U)+" av "+Math.round(FULL*U)};
 
 /* stega */
 function syncStep(){steps=[...new Set(N.filter(n=>n[0]>=t0()&&n[0]<t1()&&mine(n)).map(n=>n[0]))].sort((a,b)=>a-b);
@@ -239,7 +253,7 @@ function go(d,quiet){if(!quiet&&d>0){audio();for(const n of N)if(n[0]===steps[si
 let stream,an,anLo,srcN,hist=[],stepAt=0;const buf=new Float32Array(8192),bufL=new Float32Array(16384);
 function levels(sr){an.getFloatFrequencyData(buf);anLo.getFloatFrequencyData(bufL);const o={};
   const pk=(b,size,f)=>{const w=sr/size,a=Math.floor(f*.985/w),z=Math.ceil(f*1.015/w);let m=-200;for(let i=a;i<=z;i++)m=Math.max(m,b[i]);return m};
-  for(let m=38;m<=92;m++){const f=440*2**((m-69)/12);o[m]=m<60?pk(bufL,32768,f):pk(buf,16384,f)}return o}
+  for(let m=LOW-1;m<=HIGH+1;m++){const f=440*2**((m-69)/12);o[m]=m<60?pk(bufL,32768,f):pk(buf,16384,f)}return o}
 function hears(m,now,o){const L=o[m];if(!(L>-72))return false;if(L-Math.max(o[m-1]??-200,o[m+1]??-200)<5)return false;
   let lo=L;for(const h of hist)if(h.t>=stepAt-180)lo=Math.min(lo,h.o[m]);return L-lo>=(m<60?3.5:5)}
 let got=new Set;
@@ -260,7 +274,7 @@ let noteT;function note(s){$("msg").textContent=s;clearTimeout(noteT);noteT=setT
 
 /* pianoörat: jämför det spelade med noterna. perf: [tid i ms, midi, anslag] */
 function analyse(perf,score,from,to,hand){
-  const A=(from-1)*BAR,B=to*BAR,G=[],P=[];
+  const A=BS[from-1],B=BS[to],G=[],P=[];
   for(const n of score)if(n[0]>=A&&n[0]<B&&(hand==="B"||n[4]===hand)){const g=G[G.length-1];if(g&&g.t===n[0]){if(!g.n.some(q=>q[2]===n[2]))g.n.push(n)}else G.push({t:n[0],n:[n]})}
   for(const p of[...perf].sort((a,b)=>a[0]-b[0])){const g=P[P.length-1];if(g&&p[0]-g.s<40)g.n.push(p);else P.push({s:p[0],n:[p]})}
   const I=G.length,J=P.length,W=J+1,C=new Float64Array((I+1)*W).fill(1e9),K=new Uint8Array((I+1)*W);
@@ -280,7 +294,7 @@ function analyse(perf,score,from,to,hand){
     for(const n of s){const k=ps.findIndex(p=>p[1]===n[2]);if(k>=0){hit.push([n,ps[k][0],ps[k][2]]);ps.splice(k,1);good++}else miss.push(n)}
     for(const n of miss){let k=-1;ps.forEach((p,q)=>{if(Math.abs(p[1]-n[2])<=12&&(k<0||Math.abs(p[1]-n[2])<Math.abs(ps[k][1]-n[2])))k=q});if(k>=0){errs.push({k:"fel",n,t:n[0],played:ps[k][1]});ps.splice(k,1)}else errs.push({k:"missad",n,t:n[0]})}
     if(s.length)lastT=s[0][0];for(const p of ps)errs.push({k:"extra",t:lastT,played:p[1]})}
-  for(let q=errs.length-1;q>=0;q--)if(errs[q].k==="extra"&&redo.some(z=>Math.abs(z.t-errs[q].t)<=BAR))errs.splice(q,1);
+  for(let q=errs.length-1;q>=0;q--)if(errs[q].k==="extra"&&(redo.some(z=>Math.abs(z.t-errs[q].t)<=48)||(D.gr||[]).some(z=>z[1]===errs[q].played&&Math.abs(z[0]-bar(errs[q].t))<=1)))errs.splice(q,1);
   // rytm: jämför varje ton med tempot i tonerna runt om
   const on=[];for(const h of hit){const l=on[on.length-1];if(l&&l.t===h[0][0]){l.x=Math.min(l.x,h[1])}else on.push({t:h[0][0],x:h[1],n:h[0]})}
   const med=a=>{const b=[...a].sort((p,q)=>p-q);return b.length?b[b.length>>1]:0},iv=on.slice(1).map((o,k)=>(o.x-on[k].x)/(o.t-on[k].t)),slope=med(iv.filter((_,k)=>on[k+1].t-on[k].t>1)),stops=[],late=[];let dev=[],seg=0;const segs=[];
@@ -292,7 +306,7 @@ function analyse(perf,score,from,to,hand){
   // punkterad rytm: den korta tonen ska komma efter triolens sista
   const dot=[];if(hand==="B")for(const h of hit)if(h[0][1]===3){const l=hit.find(q=>q[0][0]===h[0][0]-1);if(l&&h[1]-l[1]<12)dot.push(h[0])}
   // balans mellan melodi och trioler, takt för takt
-  const bal=[];if(hand==="B")for(let m=from;m<=to;m++){const v=hit.filter(h=>Math.floor(h[0][0]/BAR)===m-1),a=v.filter(h=>h[0][4]==="R"&&h[0][1]!==4),b=v.filter(h=>h[0][4]==="L"&&h[0][1]===4);const mean=q=>q.reduce((s,h)=>s+h[2],0)/q.length;
+  const bal=[];if(hand==="B")for(let m=from;m<=to;m++){const v=hit.filter(h=>bar(h[0][0])===m),ld=med(v.filter(h=>h[0][4]==="L").map(h=>h[0][1]));if(!(ld>0&&ld<=6))continue;const a=v.filter(h=>h[0][4]==="R"&&h[0][1]!==ld),b=v.filter(h=>h[0][4]==="L"&&h[0][1]===ld);const mean=q=>q.reduce((s,h)=>s+h[2],0)/q.length;
     if(a.length&&b.length>5&&mean(a)-mean(b)<4)bal.push({m,d:mean(a)-mean(b)})}
   return{errs,redo,late,stops,dot,bal,good,want,bpm:slope?Math.round(60000/(slope*12)):0,even:dev.length>5?med(dev):null,first:G[first]?.t,last:lastT,done:e===I,n:perf.length}
 }
@@ -319,11 +333,10 @@ function struck(m,v,t){
 function again(){rec=[];clearResult();pos=t0();userScroll=0;ui();draw()}
 function finish(){clearTimeout(endT);if(st.mode!=="E"||result||!rec.length)return;if(rec.length<4){again();return}result=analyse(rec,N,st.from,st.to,st.hand);demoNow=false;showResult()}
 function clearResult(){clearTimeout(endT);if(!result&&!strip.querySelector(".mk"))return;result=null;$("res").textContent="";strip.querySelectorAll(".mk").forEach(e=>e.remove())}
-const bar=t=>Math.floor(t/BAR)+1;
-function place(n){const m=bar(n[0])-1,h=D.y[m][n[4]+(n[0]-m*BAR)];if(!h){return[xOf(n[0]),110]}const ns=N.filter(q=>q[0]===n[0]&&q[4]===n[4]).sort((a,b)=>b[2]-a[2]),p=h[Math.min(h.length-1,ns.indexOf(n))]||h[0];return[p[0]+off[Math.floor(m/3)],p[1]]}
-const xOf=t=>{const m=bar(t)-1;return X[m][t-m*BAR]+off[Math.floor(m/3)]};
+function place(n){const m=bar(n[0])-1;if(D.xy){const q=D.xy[N.indexOf(n)];return[q[0]+off[SOF[m]],q[1]]}const h=D.y[m][n[4]+inBar(n[0],m)];if(!h)return[xOf(n[0]),D.H/2];const ns=N.filter(q=>q[0]===n[0]&&q[4]===n[4]).sort((a,b)=>b[2]-a[2]),p=h[Math.min(h.length-1,ns.indexOf(n))]||h[0];return[p[0]+off[SOF[m]],p[1]]}
+const xOf=t=>{const m=bar(t)-1;return X[m][inBar(t,m)]+off[SOF[m]]};
 function marks(){strip.querySelectorAll(".mk").forEach(e=>e.remove());if(!result)return;let h="";const put=(c,x,y,t="")=>h+=`<i class="mk ${c}" style="left:${x*S}px;top:${y*S}px;font-style:normal">${t}</i>`;
-  for(const e of result.errs){if(e.k==="extra"){put("nm",xOf(e.t)+9,205,"+"+NN[e.played%12]);continue}const[x,y]=place(e.n);put(e.k,x,y);if(e.k==="fel")put("nm",x,y+(y>120?20:-20),NN[e.played%12])}
+  for(const e of result.errs){if(e.k==="extra"){put("nm",xOf(e.t)+9,D.H-19,"+"+NN[e.played%12]);continue}const[x,y]=place(e.n);put(e.k,x,y);if(e.k==="fel")put("nm",x,y+(y>D.H/2?20:-20),NN[e.played%12])}
   for(const l of result.late)put("tid",xOf(l.t),16,l.d>0?"sent":"tidigt");
   for(const s of result.redo)put("tid",xOf(s.t),16,"omtag");
   for(const s of result.stops)put("tid",xOf(s.t)-4,16,"stopp");
@@ -331,23 +344,23 @@ function marks(){strip.querySelectorAll(".mk").forEach(e=>e.remove());if(!result
 function advise(r){
   const by={},hand=n=>n[4]==="R"?"höger":"vänster";for(const e of r.errs)(by[bar(e.t)]??=[]).push(e);const worst=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0]-b[0])[0];
   if(worst){const m=+worst[0],e=worst[1].find(e=>e.k==="fel")||worst[1].find(e=>e.k==="missad")||worst[1][0],hs=new Set(worst[1].filter(e=>e.n).map(e=>e.n[4]));
-    return{m,h:hs.size===1?[...hs][0]:st.hand,t:`Tonerna i takt ${m}`,p:e.k==="fel"?`Du spelade ${NN[e.played%12]} där det ska vara ${e.n[3]} i ${hand(e.n)} hand.`:e.k==="missad"?`Tonen ${e.n[3]} i ${hand(e.n)} hand kom inte med.`:`Det kom med en extra ton, ${NN[e.played%12]}.`}}
-  if(r.redo.length){const m=bar(r.redo[0].t);return{m,h:st.hand,t:`Takt ${m}, där du tog om`,p:`Du gick tillbaka och tog om här. Öva stället för sig, så att du kan spela vidare utan att börja om.`}}
-  if(r.stops.length){const m=bar(r.stops[0].t);return{m,a:Math.max(1,m-1),h:st.hand,t:`Övergången till takt ${m}`,p:`Rätt toner, men du stannar till. Öva skarven, så att handen är på väg innan tonen kommer.`,f:r.stops[0].t%BAR===0}}
-  if(r.dot.length){const m=bar(r.dot[0][0]);return{m,h:"B",t:`Den korta melodi­tonen i takt ${m}`,p:"Den kommer samtidigt som triolens sista ton. Den ska komma strax efter."}}
+    return{m,h:hs.size===1?[...hs][0]:st.hand,t:`Tonerna i takt ${lbl(m)}`,p:e.k==="fel"?`Du spelade ${NN[e.played%12]} där det ska vara ${e.n[3]} i ${hand(e.n)} hand.`:e.k==="missad"?`Tonen ${e.n[3]} i ${hand(e.n)} hand kom inte med.`:`Det kom med en extra ton, ${NN[e.played%12]}.`}}
+  if(r.redo.length){const m=bar(r.redo[0].t);return{m,h:st.hand,t:`Takt ${lbl(m)}, där du tog om`,p:`Du gick tillbaka och tog om här. Öva stället för sig, så att du kan spela vidare utan att börja om.`}}
+  if(r.stops.length){const m=bar(r.stops[0].t);return{m,a:Math.max(1,m-1),h:st.hand,t:`Övergången till takt ${lbl(m)}`,p:`Rätt toner, men du stannar till. Öva skarven, så att handen är på väg innan tonen kommer.`,f:BS.includes(r.stops[0].t)}}
+  if(r.dot.length){const m=bar(r.dot[0][0]);return{m,h:"B",t:`Den korta melodi­tonen i takt ${lbl(m)}`,p:"Den kommer samtidigt som triolens sista ton. Den ska komma strax efter."}}
   const lb={};for(const l of r.late)lb[bar(l.t)]=(lb[bar(l.t)]||0)+1;const w=Object.entries(lb).sort((a,b)=>b[1]-a[1])[0];
-  if(w)return{m:+w[0],h:st.hand,t:`Jämnheten i takt ${w[0]}`,p:`Tonerna är rätt, men ${w[1]===1?"en ton kommer":w[1]+" toner kommer"} ur takt. Spela triolerna långsamt med metronom.`,met:true};
-  if(r.bal.length){const m=r.bal.sort((a,b)=>a.d-b.d)[0].m;return{m,h:"B",t:`Melodin i takt ${m}`,p:"Den drunknar i triolerna. Spela vänsterhanden svagare och lägg tyngden i högerhandens melodi."}}
+  if(w)return{m:+w[0],h:st.hand,t:`Jämnheten i takt ${lbl(+w[0])}`,p:`Tonerna är rätt, men ${w[1]===1?"en ton kommer":w[1]+" toner kommer"} ur takt. Spela stället långsamt med metronom.`,met:true};
+  if(r.bal.length){const m=r.bal.sort((a,b)=>a.d-b.d)[0].m;return{m,h:"B",t:`Melodin i takt ${lbl(m)}`,p:"Den drunknar i ackompanjemanget. Spela vänsterhanden svagare och lägg tyngden i högerhandens melodi."}}
   return null}
 function showResult(ex){
-  const r=result,ad=advise(r),wrong=r.errs.length,key=st.from+"-"+st.to+st.hand,prev=st.hist[key],part=!r.done&&r.last<t1()-BAR/2;
+  const r=result,ad=advise(r),wrong=r.errs.length,key=st.from+"-"+st.to+st.hand,prev=st.hist[key],part=!r.done&&r.last<t1()-24;
   if(!ex){st.hist={...st.hist,[key]:{e:wrong,b:r.bpm}};store.put()}
-  $("res").innerHTML=`<h2>${ad?"Öva på: "+ad.t.toLowerCase():"Rätt toner och jämnt spel"}</h2><p>${ad?ad.p:"Höj tempot lite, eller ta nästa avsnitt."}${part?` Du spelade till takt ${bar(r.last)}.`:""}${ex?" Det här är ett påhittat exempel.":""}</p>
-  <ul><li><b>${r.good}/${r.want}</b>rätta toner</li><li><b>${wrong}</b>fel, missade och extra${prev&&!ex?`, förra gången ${prev.e}`:""}</li><li><b>${r.late.length+r.stops.length+r.redo.length}</b>ur takt, stopp eller omtag</li><li><b>${r.bpm}</b>i tempo, av 60</li></ul><div class="row">${ad?`<button id="fix" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Öva på det</button>`:`<button id="nx" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Nästa avsnitt</button>`}${ex?`<button id="cls">Stäng</button>`:""}</div>`;
-  pos=ad?Math.max(t0(),(ad.m-1)*BAR):t0();userScroll=0;ui();marks();draw();
+  $("res").innerHTML=`<h2>${ad?"Öva på: "+ad.t.toLowerCase():"Rätt toner och jämnt spel"}</h2><p>${ad?ad.p:"Höj tempot lite, eller ta nästa avsnitt."}${part?` Du spelade till takt ${lbl(bar(r.last))}.`:""}${ex?" Det här är ett påhittat exempel.":""}</p>
+  <ul><li><b>${r.good}/${r.want}</b>rätta toner</li><li><b>${wrong}</b>fel, missade och extra${prev&&!ex?`, förra gången ${prev.e}`:""}</li><li><b>${r.late.length+r.stops.length+r.redo.length}</b>ur takt, stopp eller omtag</li><li><b>${Math.round(r.bpm*U)}</b>i tempo, av ${Math.round(FULL*U)}</li></ul><div class="row">${ad?`<button id="fix" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Öva på det</button>`:`<button id="nx" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Nästa avsnitt</button>`}${ex?`<button id="cls">Stäng</button>`:""}</div>`;
+  pos=ad?Math.max(t0(),BS[ad.m-1]):t0();userScroll=0;ui();marks();draw();
   const c=$("cls");if(c)c.onclick=again;const nx=$("nx");if(nx)nx.onclick=()=>setPart(st.part+1);
-  const f=$("fix");if(f)f.onclick=()=>{const b=Math.max(16,Math.round((r.bpm||st.bpm)*.75));st.hand=ad.h;st.from=ad.a||ad.m;st.to=ad.m;if(ad.met){st.met=true;$("met").checked=true}st.bpm=Math.min(72,b);showBpm();setMode("P");custom()}}
-function example(){const o=[];let t=0;const sp=1000*60/36/12;for(const n of N)if(n[0]>=t0()&&n[0]<t1()&&mine(n))o.push([(n[0]-t0())*sp+(n[0]*7919%23)-11,n[2],n[4]==="R"?62:48]);
+  const f=$("fix");if(f)f.onclick=()=>{const b=Math.max(LOB,Math.round((r.bpm||st.bpm)*.75));st.hand=ad.h;st.from=ad.a||ad.m;st.to=ad.m;if(ad.met){st.met=true;$("met").checked=true}st.bpm=Math.min(HIB,b);showBpm();setMode("P");custom()}}
+function example(){const o=[];let t=0;const sp=5000/(FULL*.6);for(const n of N)if(n[0]>=t0()&&n[0]<t1()&&mine(n))o.push([(n[0]-t0())*sp+(Math.round(n[0])*7919%23)-11,n[2],n[4]==="R"?62:48]);
   const k=Math.floor(o.length*.45);o[k][1]+=o[k][1]%12===4?1:2;o.splice(Math.floor(o.length*.7),1);for(let q=Math.floor(o.length*.85);q<Math.floor(o.length*.85)+1;q++)o[q][0]+=sp*2;
   result=analyse(o,N,st.from,st.to,st.hand);showResult(true)}
 
@@ -356,14 +369,14 @@ function custom(){st.part=PARTS.findIndex(p=>p[0]===st.from&&p[1]===st.to);if(st
 let isCustom=false;
 function range(keep){rec=[];clearResult();pos=keep??t0();store.put();fillPart();$("fr").value=st.from;$("to").value=st.to;dimBars();layKeys();syncStep();userScroll=0;draw();plan()}
 function setPart(i){if(drag){cancelAnimationFrame(fling);settle()}stop();st.part=(i+PARTS.length)%PARTS.length;[st.from,st.to]=PARTS[st.part];isCustom=false;range()}
-function fillPart(){$("part").innerHTML=(isCustom?`<option value="-1">Takt ${st.from}–${st.to}, eget urval</option>`:"")+PARTS.map((p,i)=>`<option value="${i}">Takt ${p[0]}–${p[1]}, ${p[2].toLowerCase()}</option>`).join("");$("part").value=isCustom?-1:st.part}
+function fillPart(){$("part").innerHTML=(isCustom?`<option value="-1">Takt ${lbl(st.from)}–${lbl(st.to)}, eget urval</option>`:"")+PARTS.map((p,i)=>`<option value="${i}">Takt ${lbl(p[0])}–${lbl(p[1])}, ${ESC(p[2].toLowerCase())}</option>`).join("");$("part").value=isCustom?-1:st.part}
 function ui(){
   const S_=st.mode==="S",E_=st.mode==="E",now_=[...new Set(N.filter(n=>n[0]===steps[si]&&mine(n)).map(n=>n[3]))].join(" och ");for(const[i,v]of[["hL","L"],["hB","B"],["hR","R"]])$(i).setAttribute("aria-pressed",st.hand===v);
   $("mP").setAttribute("aria-pressed",!S_&&!E_);$("mE").setAttribute("aria-pressed",E_);$("midi").hidden=!(S_||E_);$("midi").textContent=midiIn?"Piano anslutet":"Anslut piano";$("midi").setAttribute("aria-pressed",!!midiIn);$("demo").hidden=!E_||!!midiIn;$("go").hidden=E_&&!midiIn;$("res").hidden=!(E_&&result);$("fall").hidden=E_&&!!result;$("mS").setAttribute("aria-pressed",S_);
   for(const q of["bpm","bo"])$(q).hidden=st.mode!=="P";$("back").hidden=!S_;$("mic").hidden=!S_||micGone;$("mic").textContent=stream?"Sluta lyssna":"Lyssna med mikrofonen";$("mic").setAttribute("aria-pressed",!!stream);
   $("go").textContent=E_?(result?"Spela igen":rec.length?"Klar":"Väntar på dig"):S_?"Nästa ton":playing?"Stopp":"Spela";
   if(!noteT)$("msg").textContent=E_?(midiIn?(rec.length?"Jag lyssnar. Spela hela avsnittet utan att stanna.":"Börja spela när du vill, i ditt eget tempo."):"Anslut pianot, spela avsnittet och få veta vad du ska öva på."):S_?(stream||midiIn?"Jag lyssnar. Spela "+now_+".":"Spela "+now_+" och tryck här för nästa."):playing||st.drag?"":"Dra uppåt eller nedåt här för att flytta dig i stycket."}
-function plan(){$("parts").innerHTML=PARTS.map((p,i)=>`<div class="part${!isCustom&&i===st.part?" on":""}"><div class="top"><h3>${p[2]} <span>takt ${p[0]}–${p[1]}</span></h3><button data-go="${i}">Öva</button></div><p>${p[3]}</p><div class="marks">${MARKS.map((m,k)=>`<button data-p="${i}" data-k="${k}" aria-pressed="${!!(st.marks[i]||[])[k]}">${m}</button>`).join("")}</div></div>`).join("")}
+function plan(){$("parts").innerHTML=PARTS.map((p,i)=>`<div class="part${!isCustom&&i===st.part?" on":""}"><div class="top"><h3>${ESC(p[2])} <span>takt ${lbl(p[0])}–${lbl(p[1])}</span></h3><button data-go="${i}">Öva</button></div>${p[3]?`<p>${ESC(p[3])}</p>`:""}<div class="marks">${MARKS.map((m,k)=>`<button data-p="${i}" data-k="${k}" aria-pressed="${!!(st.marks[i]||[])[k]}">${m}</button>`).join("")}</div></div>`).join("")}
 const setHand=h=>{rec=[];clearResult();if(drag){cancelAnimationFrame(fling);settle()}stop();st.hand=h;store.put();syncStep();draw()},setMode=m=>{rec=[];clearResult();if(drag){cancelAnimationFrame(fling);settle()}stop();if(m!=="S"&&stream)micOn();st.mode=m;store.put();syncStep();draw()};
 $("hL").onclick=()=>setHand("L");$("hB").onclick=()=>setHand("B");$("hR").onclick=()=>setHand("R");
 $("mP").onclick=()=>setMode("P");$("mE").onclick=()=>setMode("E");$("mS").onclick=()=>setMode("S");
@@ -371,11 +384,11 @@ $("go").onclick=()=>st.mode==="E"?(result?again():rec.length&&finish()):st.mode=
 $("midi").onclick=()=>midiOn();$("demo").onclick=example;$("back").onclick=()=>go(-1,true);$("mic").onclick=micOn;
 /* dra i vyn: nedåt går framåt i stycket, uppåt bakåt */
 const fall=$("fall");let moved=false,fling=0;
-function moveTo(p){p=Math.max(0,Math.min(p,57*BAR-1));
-  if(p<t0()||p>=t1()){const m=Math.floor(p/BAR)+1,i=PARTS.findIndex(q=>m>=q[0]&&m<=q[1]);st.part=i;[st.from,st.to]=PARTS[i];isCustom=false;range(p)}
+function moveTo(p){p=Math.max(0,Math.min(p,END-1));
+  if(p<t0()||p>=t1()){const i=partOf(bar(p));st.part=i;[st.from,st.to]=PARTS[i];isCustom=false;range(p)}
   pos=p;if(st.mode==="S"&&steps.length){let k=0;while(k<steps.length-1&&Math.abs(steps[k+1]-p)<=Math.abs(steps[k]-p))k++;if(k!==si){si=k;ui()}}
   userScroll=0;draw()}
-function settle(){drag=null;fling=0;if(st.mode==="S")pos=steps[si]??t0();else pos=Math.min(t1()-12,Math.max(t0(),Math.round(pos/12)*12));got=new Set;stepAt=performance.now();ui();draw()}
+function settle(){drag=null;fling=0;if(st.mode==="S")pos=steps[si]??t0();else {const b=beat(bar(pos));pos=Math.min(t1()-beat(st.to),Math.max(t0(),beatAt(pos+b/2)))};got=new Set;stepAt=performance.now();ui();draw()}
 fall.addEventListener("pointerdown",e=>{if(e.button||drag&&!fling)return;cancelAnimationFrame(fling);fling=0;moved=!!drag;drag={id:e.pointerId,y:e.clientY,p:pos,v:0,ly:e.clientY,lt:e.timeStamp,on:moved}});
 addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dy=e.clientY-drag.y;
   if(!drag.on){if(Math.abs(dy)<8)return;drag.on=moved=true;stop();drag.p=pos;drag.y=e.clientY;if(!st.drag){st.drag=true;store.put();ui()}try{fall.setPointerCapture(e.pointerId)}catch{}return}
@@ -393,10 +406,10 @@ $("part").onchange=e=>{if(+e.target.value>=0)setPart(+e.target.value)};
 $("bpm").oninput=e=>setBpm(+e.target.value);
 $("snd").onchange=e=>{st.snd=e.target.value;store.put()};
 for(const k of["met","up"])$(k).onchange=e=>{st[k]=e.target.checked;store.put()};
-const bars=Array.from({length:57},(_,i)=>`<option>${i+1}</option>`).join("");$("fr").innerHTML=$("to").innerHTML=bars;
+const bars=Array.from({length:NB},(_,i)=>`<option value="${i+1}">${lbl(i+1)}</option>`).join("");$("fr").innerHTML=$("to").innerHTML=bars;
 $("fr").onchange=e=>{stop();st.from=+e.target.value;st.to=Math.max(st.to,st.from);custom()};
 $("to").onchange=e=>{stop();st.to=+e.target.value;st.from=Math.min(st.from,st.to);custom()};
-$("toplan").onclick=()=>$("plan").scrollIntoView();
+$("byt").onclick=()=>$("stycken").scrollIntoView();$("toplan").onclick=()=>$("plan").scrollIntoView();
 $("parts").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go){setPart(+b.dataset.go);$("stage").scrollIntoView();return}
   const p=+b.dataset.p,k=+b.dataset.k,a=[0,1,2,3].map(i=>!!(st.marks[p]||[])[i]);a[k]=!a[k];st.marks={...st.marks,[p]:a};b.setAttribute("aria-pressed",a[k]);store.put();push(p)};
 $("pick").onclick=()=>{const c=i=>(st.marks[i]||[]).filter(Boolean).length,o=PARTS.map((_,i)=>i).filter(i=>i!==st.part&&c(i)<4);
@@ -420,17 +433,117 @@ const ro=new ResizeObserver(()=>{layScore();marks();layKeys();draw()});ro.observ
 document.fonts?.ready.then(draw);
 }
 
-/* noterna ligger i en egen fil och sparas i webbläsaren */
+
+/* notfiler: läses in, ritas med Verovio och sparas på enheten */
 {
-const idb=f=>new Promise((ok,no)=>{const r=indexedDB.open("ovning",1);r.onupgradeneeded=()=>r.result.createObjectStore("noter");r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction("noter","readwrite"),q=f(t.objectStore("noter"));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
-const el=i=>document.getElementById(i),valid=o=>o?.typ==="ovningsnoter"&&Array.isArray(o.D?.notes)&&o.D.notes.every(n=>typeof n[0]==="number"&&typeof n[2]==="number"&&/^[A-G][♯×♭]?$/.test(n[3])&&/^[RL]$/.test(n[4]))&&Array.isArray(o.IMG)&&o.IMG.every(u=>/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u));
-const open_=o=>{el("load").hidden=true;el("stage").hidden=el("plan").hidden=false;main(o.D,o.IMG)};
-el("nf").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!valid(o))throw 0;try{await idb(s=>s.put(o,"nu"))}catch{}open_(o)}catch{el("le").textContent="Det där är inte en notfil för verktyget. Välj filen som slutar på noter.json."}});
+const el=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+const db=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open("ovning",1);r.onupgradeneeded=()=>r.result.createObjectStore("noter");r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction("noter",mode),q=f(t.objectStore("noter"));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=t.onabort=()=>{r.result.close();no(t.error)}}});
+const get=k=>db("readonly",s=>s.get(k)),put=(v,k)=>db("readwrite",s=>s.put(v,k)),del=k=>db("readwrite",s=>s.delete(k));
+class Fel extends Error{}
+const tell=t=>all(".le").forEach(e=>e.textContent=t);
+
+/* den första versionens notfil: 57 takter i 4/4 med färdiga bilder */
+const legacy=o=>o?.typ==="ovningsnoter"&&o.version===1&&Array.isArray(o.D?.notes)&&o.D.notes.every(n=>typeof n[0]==="number"&&typeof n[1]==="number"&&typeof n[2]==="number"&&/^[A-G][♯×♭]?$/.test(n[3])&&/^[RL]$/.test(n[4]))&&Array.isArray(o.IMG)&&o.IMG.every(u=>/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u));
+const upgrade=o=>({v:2,id:"mansken",titel:"Månskenssonaten",not:"Noterna slutar vid takt 57. Slutet av satsen finns inte med. Arrangemang: Cadu Barcelos.",parts:MOON,IMG:o.IMG,D:{notes:o.D.notes,x:o.D.x,y:o.D.y,H:223.8,bpm:60,end:2736,bars:Array.from({length:57},(_,i)=>[i*48,12]),sys:o.D.sys.map(s=>({...s,n:3}))}});
+
+async function unzip(buf){ // .mxl är en zip-fil där META-INF/container.xml pekar ut noterna
+  const d=new DataView(buf),u=new Uint8Array(buf),T=new TextDecoder;let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Fel("Filen är skadad.");
+  const F={};let p=d.getUint32(e+16,true);for(let i=d.getUint16(e+10,true);i>0&&d.getUint32(p,true)===0x02014b50;i--){const n=d.getUint16(p+28,true);F[T.decode(u.subarray(p+46,p+46+n))]={m:d.getUint16(p+10,true),c:d.getUint32(p+20,true),o:d.getUint32(p+42,true)};p+=46+n+d.getUint16(p+30,true)+d.getUint16(p+32,true)}
+  const read=async f=>{const a=f.o+30+d.getUint16(f.o+26,true)+d.getUint16(f.o+28,true),b=u.subarray(a,a+f.c);return f.m?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer():b};
+  let name;if(F["META-INF/container.xml"])name=new DOMParser().parseFromString(T.decode(await read(F["META-INF/container.xml"])),"text/xml").querySelector("rootfile")?.getAttribute("full-path");
+  const f=F[name]||F[Object.keys(F).find(k=>/\.(musicxml|xml)$/i.test(k)&&!k.startsWith("META-INF"))];if(!f)throw new Fel("Det finns inga noter i filen.");return read(f)}
+const text=b=>{const u=new Uint8Array(b);return new TextDecoder(u[0]===255&&u[1]===254?"utf-16le":u[0]===254&&u[1]===255?"utf-16be":"utf-8").decode(u)};
+
+let vrv;const VEROVIO="verovio/verovio-6.5.0.js";
+const engine=()=>vrv??=new Promise((ok,no)=>{const s=document.createElement("script");s.src=VEROVIO;s.onerror=()=>{s.remove();vrv=null;no(new Fel("Notritaren kunde inte hämtas. Den behöver nät första gången."))};
+  s.onload=()=>{const go=()=>ok(new verovio.toolkit());if(verovio.module.calledRun)go();else verovio.module.onRuntimeInitialized=go};document.head.append(s)});
+
+/* behåll bara pianot: en stämma med två system, annars de två första stämmorna */
+function piano(doc){const ps=[...doc.querySelectorAll("score-partwise > part")];if(!ps.length)throw new Fel("Det finns inga noter i filen.");
+  const two=ps.find(p=>[...p.querySelectorAll("staves")].some(s=>+s.textContent>=2)),keep=two?[two]:ps.slice(0,2);
+  for(const p of ps)if(!keep.includes(p)){doc.querySelectorAll("score-part").forEach(s=>{if(s.id===p.id||s.getAttribute("id")===p.getAttribute("id"))s.remove()});p.remove()}
+  if(ps.length!==keep.length)doc.querySelectorAll("part-group").forEach(g=>g.remove());return keep}
+
+async function musicxml(xml,filename){
+  const doc=new DOMParser().parseFromString(xml,"text/xml");if(doc.querySelector("parsererror"))throw new Fel("Filen går inte att läsa. Exportera den som MusicXML igen.");
+  const root=doc.documentElement.nodeName;if(root==="score-timewise")throw new Fel("Filen är i den ovanliga varianten timewise. Exportera som vanlig MusicXML (partwise).");if(root!=="score-partwise")throw new Fel("Det där är inte en notfil i MusicXML.");
+  const q=s=>doc.querySelector(s)?.textContent.trim().replace(/\s+/g," ")||"",parts=piano(doc),ms=[...parts[0].children].filter(m=>m.nodeName==="measure"),NB=ms.length;
+  let plan=null;try{plan=JSON.parse(q('miscellaneous-field[name="ovningspiano"]')||"null")}catch{}
+  const titel=String(plan?.title||q("work-title")||q("movement-title")||[...doc.querySelectorAll("credit")].map(c=>c.querySelector("credit-type")?.textContent==="title"&&c.querySelector("credit-words")?.textContent).find(Boolean)||filename.replace(/\.[^.]+$/,"")).slice(0,120);
+  let bt=12;const beats=ms.map(m=>{const t=m.querySelector("attributes > time");if(t){const a=parseInt(t.querySelector("beats")?.textContent),b=parseInt(t.querySelector("beat-type")?.textContent);if(a>0&&b>0)bt=a%3===0&&a>3&&b>=8?144/b:48/b}return bt});
+  const hasTempo=!!doc.querySelector("sound[tempo],metronome per-minute"),upp=ms[0].getAttribute("number")==="0"||ms[0].getAttribute("implicit")==="yes";
+  doc.querySelectorAll("part-name,part-abbreviation,part-name-display,part-abbreviation-display").forEach(e=>{if(e.nodeName.endsWith("display"))e.remove();else e.textContent=""});
+  const tk=await engine();tk.resetOptions();
+  // inga repriser spelas ut: takterna i appen följer notbladet
+  tk.setOptions({breaks:plan?"line":"auto",pageWidth:1930,pageHeight:100,adjustPageHeight:true,scale:40,header:"none",footer:"none",svgViewBox:true,spacingStaff:11,mnumInterval:0,expandNever:true,minLastJustification:0,pageMarginLeft:20,pageMarginRight:10,pageMarginTop:20,pageMarginBottom:20});
+  const draw=d=>{if(!tk.loadData(new XMLSerializer().serializeToString(d)))throw new Fel("Notritaren förstod inte filen.")};
+  // förslag och brutna ackord flyttar tonernas starttid, så tiderna läses från en kopia utan dem. Samma id i båda.
+  const grace=!!doc.querySelector("note > grace,arpeggiate");
+  if(grace){doc.querySelectorAll("note").forEach((n,i)=>n.setAttribute("id","t"+i));const d=doc.cloneNode(true);d.querySelectorAll("note > grace").forEach(g=>g.parentNode.remove());d.querySelectorAll("arpeggiate").forEach(a=>a.remove());draw(d)}else draw(doc);
+  const tm=tk.renderToTimemap({includeMeasures:true,includeRests:true}),r3=t=>Math.round(t*1000)/1000,on=new Map,offs=new Map,rest=new Map,start=new Map;let end=0,tempo=0;
+  for(const e of tm){const t=r3(e.qstamp*12);end=Math.max(end,t);tempo||=e.tempo;if(e.measureOn)start.set(start.size,t);for(const i of e.on||[])on.set(i,t);for(const i of e.off||[])offs.set(i,t);for(const i of e.restsOn||[])rest.set(i,t)}
+  if(start.size!==NB)throw new Fel(`Filen har repriser eller takter som appen inte klarar (${start.size} av ${NB} takter lästes).`);
+  // en överbunden ton slås an en gång och ljuder till sista tonens slut
+  const tied=new Map;for(const t of new DOMParser().parseFromString(tk.getMEI(),"text/xml").getElementsByTagName("tie")){const a=t.getAttribute("startid")?.slice(1),b=t.getAttribute("endid")?.slice(1);if(on.has(a)&&on.has(b))tied.set(a,b)}
+  const cont=new Set(tied.values()),till=i=>{let n=0;while(tied.has(i)&&n++<999)i=tied.get(i);return offs.get(i)};
+  if(grace)draw(doc);
+  const box=document.createElement("div");box.style.cssText="position:absolute;left:0;top:0;width:900px;visibility:hidden;pointer-events:none;z-index:-1;contain:strict;height:10px";document.body.append(box);
+  const gr=[],notes=[],xy=[],x=[],sys=[],IMG=[],pages=[],bars=[],NAT={c:0,d:2,e:4,f:5,g:7,a:9,b:11},SIGN={"-2":"♭♭","-1":"♭",0:"",1:"♯",2:"×"};
+  try{for(let p=1;p<=tk.getPageCount();p++){
+    const svg=tk.renderToSVG(p);box.innerHTML=svg;const sv=box.firstElementChild;sv.style.cssText="width:900px;height:auto;display:block;position:absolute;top:0;left:0";const o=sv.getBoundingClientRect(),R=e=>{const r=e.getBoundingClientRect();return[r.left-o.left,r.top-o.top,r.right-o.left,r.bottom-o.top]};
+    const mm=[...sv.querySelectorAll("g.measure")];if(!mm.length)continue;
+    const st0=R(mm[0].querySelector("g.staff > path")),a=bars.length+1,bl=[st0[0]];pages.push({svg,top:st0[1],h:o.height});
+    for(const m of mm){const k=bars.length,t0=start.get(k),X={},stv=[...m.querySelectorAll("g.staff")],edge=R(stv[0].querySelector(":scope > path"));if(t0===undefined)throw new Fel("Takterna gick inte att läsa.");
+      bars.push([t0,beats[k]]);bl.push(edge[2]);const add=(t,c)=>(X[r3(t-t0)]??=[]).push(c);
+      stv.forEach((sf,si)=>{for(const n of sf.querySelectorAll("g.note")){const t=on.get(n.id);const at=tk.getElementAttr(n.id);if(at.grace||n.closest("g.graceGrp")){gr.push([k+1,tk.getMIDIValuesForElement(n.id).pitch]);continue}if(t===undefined||cont.has(n.id))continue;
+          const midi=tk.getMIDIValuesForElement(n.id).pitch,h=R(n.querySelector("g.notehead")||n),c=[(h[0]+h[2])/2,(h[1]+h[3])/2];if(!(midi>0)||!at.pname)continue;
+          const al=((midi-NAT[at.pname]+18)%12)-6,len=r3((till(n.id)??t+12)-t);add(t,c[0]);notes.push([t,len>0?len:1,midi,at.pname.toUpperCase()+(SIGN[al]??""),si?"L":"R"]);xy.push([c[0],c[1],pages.length-1])}
+        for(const n of sf.querySelectorAll("g.rest")){const t=rest.get(n.id);if(t!==undefined){const h=R(n);add(t,(h[0]+h[2])/2)}}});
+      const O={};for(const t in X)O[t]=X[t].reduce((s,v)=>s+v,0)/X[t].length;
+      if(O[0]===undefined){const pre=[...m.querySelectorAll("g.clef,g.keySig,g.meterSig")].map(e=>R(e)[2]).filter(v=>v<edge[0]+(edge[2]-edge[0])/2),f=Math.min(edge[2],...Object.values(O));O[0]=Math.min(f-8,Math.max(edge[0]+14,...pre.map(v=>v+10)))}
+      x.push(O)}
+    sys.push({a,n:mm.length,bl,w:Math.min(900,bl[bl.length-1]+1)});await new Promise(r=>setTimeout(r))}
+  }finally{box.remove()}
+  if(!notes.length)throw new Fel("Det finns inga toner i filen.");
+  // alla system får samma höjd med översta notsystemet på samma nivå
+  const up=Math.max(...pages.map(p=>p.top))+2,H=Math.max(200,up+Math.max(...pages.map(p=>p.h-p.top))+10),ex=[];
+  pages.forEach((p,i)=>{const d=new DOMParser().parseFromString(p.svg,"image/svg+xml").documentElement,v=d.querySelector("svg.definition-scale")||d,vb=(v.getAttribute("viewBox")||d.getAttribute("viewBox")).split(/\s+/).map(Number),k=vb[2]/900,w=sys[i].w;
+    for(const e of new Set([v,d]))if(e===v)e.setAttribute("viewBox",[0,(p.top-up)*k,w*k,H*k].join(" "));else e.removeAttribute("viewBox");
+    d.setAttribute("width",w);d.setAttribute("height",H);IMG.push(new XMLSerializer().serializeToString(d))});
+  // samma tangent i två stämmor räknas som en ton, den längsta
+  const best=new Map;notes.forEach((n,i)=>{const k=n[0]+" "+n[2]+n[4],j=best.get(k);if(j===undefined||notes[j][1]<n[1])best.set(k,i)});
+  const ord=[...best.values()].sort((a,b)=>notes[a][0]-notes[b][0]||notes[a][2]-notes[b][2]),f1=v=>Math.round(v*10)/10;
+  const ok=Array.isArray(plan?.parts)&&plan.parts.length>0&&plan.parts.every(p=>Array.isArray(p)&&Number.isInteger(p[0])&&Number.isInteger(p[1])&&p[0]>=1&&p[0]<=p[1]&&p[1]<=NB&&typeof p[2]==="string")&&bars.every((_,i)=>plan.parts.some(p=>i+1>=p[0]&&i+1<=p[1]));
+  const auto=[];if(!ok)for(let a=1;;){let e=Math.min(a+4,NB);if(NB-e<2)e=NB;auto.push([a,e,"Avsnitt "+(auto.length+1),""]);if(e===NB)break;a=e}
+  let id=typeof plan?.id==="string"&&/^[a-z0-9-]{1,40}$/.test(plan.id)?plan.id:"";if(!id){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode([titel,q('creator[type="composer"]'),q('creator[type="arranger"]'),NB,notes.length].join("|")));id="x"+[...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("")}
+  return{v:2,id,titel,not:typeof plan?.note==="string"?plan.note:"",parts:ok?plan.parts.map(p=>[p[0],p[1],p[2],typeof p[3]==="string"?p[3]:""]):auto,IMG,
+    D:{notes:ord.map(i=>notes[i]),xy:ord.map(i=>[f1(xy[i][0]),f1(xy[i][1]-pages[xy[i][2]].top+up)]),x:x.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,f1(v)]))),sys:sys.map(s=>({...s,w:f1(s.w),bl:s.bl.map(f1)})),bars,gr,end,H:f1(H),bpm:hasTempo&&tempo>10&&tempo<400?Math.round(tempo):90,upp}}}
+
+let busy=false;
+async function load(f){if(!f||busy)return;busy=true;tell("Ritar noterna…");await new Promise(r=>setTimeout(r,60));
+  try{if(f.size>3e7)throw new Fel("Filen är för stor.");const b=await f.arrayBuffer(),u=new Uint8Array(b);let p;
+    if(u[0]===80&&u[1]===75)p=await musicxml(text(await unzip(b)),f.name);
+    else{const t=text(b).replace(/^\uFEFF/,"").trimStart();if(t[0]==="{"){let o;try{o=JSON.parse(t)}catch{}if(!legacy(o))throw new Fel("Det där är inte en notfil i MusicXML.");p=upgrade(o)}else if(t[0]==="<")p=await musicxml(t,f.name);else throw new Fel("Det där är inte en notfil i MusicXML. Välj en fil som slutar på .musicxml, .xml eller .mxl.")}
+    try{await put(p,"p:"+p.id);await put(p.id,"nu")}catch{throw new Fel("Noterna kunde inte sparas på enheten. Kontrollera att det finns ledigt utrymme.")}
+    scrollTo(0,0);location.reload()}
+  catch(e){busy=false;tell(e instanceof Fel?e.message:"Filen gick inte att öppna.");if(!(e instanceof Fel))console.error(e)}}
+all(".fil").forEach(i=>i.addEventListener("change",()=>{const f=i.files[0];i.value="";load(f)}));
+
+async function list(now){const ids=(await db("readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith("p:")),ul=el("pcs");ul.textContent="";
+  for(const k of ids){const p=await get(k),li=document.createElement("li"),b=document.createElement("b");b.textContent=p.titel;li.append(b);const btn=(t,f)=>{const x=document.createElement("button");x.textContent=t;x.setAttribute("aria-label",t+" "+p.titel);x.onclick=()=>f(x);li.append(x)};
+    if(p.id===now){const s=document.createElement("span");s.textContent="Öppet";li.append(s)}else{btn("Öppna",async()=>{await put(p.id,"nu");scrollTo(0,0);location.reload()});btn("Ta bort",async x=>{if(x.dataset.sure){await del(k);list(now)}else{x.dataset.sure=1;x.textContent="Säker?";setTimeout(()=>{delete x.dataset.sure;x.textContent="Ta bort"},4000)}})}
+    ul.append(li)}}
+async function start(){let p=null;try{let n=await get("nu");
+    if(legacy(n)){p=upgrade(n);await put(p,"p:"+p.id);await put(p.id,"nu")}else if(typeof n==="string")p=await get("p:"+n);
+    if(!p){const k=(await db("readonly",s=>s.getAllKeys())).find(k=>String(k).startsWith("p:"));if(k)p=await get(k)}}catch(e){console.error(e)}
+  if(!p){el("load").hidden=false;return}
+  el("stage").hidden=el("plan").hidden=false;document.title=p.titel+" – Övningspiano";
+  main({...p,IMG:p.IMG.map(s=>s[0]==="<"?URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})):s)});list(p.id)}
 let ask=null;const inst=v=>document.querySelectorAll(".inst").forEach(b=>b.hidden=!v);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;inst(true)});addEventListener("appinstalled",()=>{ask=null;inst(false)});
 document.querySelectorAll(".inst").forEach(b=>b.onclick=async()=>{const a=ask;if(!a)return;ask=null;inst(false);a.prompt()});
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-idb(s=>s.get("nu")).then(o=>valid(o)?open_(o):el("load").hidden=false,()=>el("load").hidden=false);
+start();
 }
 </script></body></html>

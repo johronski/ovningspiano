@@ -4,3 +4,5 @@
 *.png
 *.mei
 !icons/*.png
+*.musicxml
+*.mxl
