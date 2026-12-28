@@ -66,7 +66,10 @@ main p{margin:0 0 14px;max-width:62ch}
 .part h3{margin:0;font-size:20px;line-height:1.2}.part h3 span{color:var(--dim);font-weight:400}
 .part .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .part p{margin:6px 0 10px;color:var(--dim)}
-.pcs{list-style:none;margin:0 0 12px;padding:0}.pcs li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.pcs b{flex:1;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+#tb{display:flex;align-items:center;gap:8px;max-width:100%;margin-left:-8px;padding:4px 8px;border:0;background:none;text-align:left}#tb::after{content:"";flex:none;width:8px;height:8px;margin-top:-4px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg)}#toplan{flex:none}
+#songs{width:100%;max-width:560px;max-height:85dvh;margin:auto auto 0;padding:18px 16px 20px;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:16px 16px 0 0;background:var(--pan);color:var(--ink)}#songs::backdrop{background:rgba(0,0,0,.6)}@media(min-width:700px){#songs{margin:auto;border-radius:16px}}
+#songs .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}#songs h2{font-size:26px;margin:0}#songs p{margin:12px 0 0;color:var(--dim)}#songs .le{color:var(--ink)}#songs .le:empty{display:none}
+.pcs{list-style:none;margin:0 0 14px;padding:0}.pcs li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.pcs .lat{flex:1;display:block;padding:8px 10px;border:0;background:none;text-align:left}.pcs .lat b{display:block;font-size:20px;line-height:1.2;overflow-wrap:anywhere}.pcs .lat span{display:block;font-size:15px;line-height:1.3;margin-top:2px;color:var(--dim)}.pcs .lat[aria-current]{background:var(--ink);color:#0e2a32}.pcs .lat[aria-current] span{color:inherit}
 .nf{display:flex;justify-content:center;min-height:52px;background:var(--ink);color:#0e2a32;font-weight:700;border-radius:8px;cursor:pointer}.nf:focus-within{outline:3px solid var(--ink);outline-offset:2px}.nf input{position:absolute;opacity:0;width:1px;height:1px}
 .marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .marks button{padding:0 4px;background:none}
@@ -78,7 +81,7 @@ main p{margin:0 0 14px;max-width:62ch}
 <h2>Öppna dina noter</h2><p>Välj en notfil i formatet MusicXML (.musicxml, .xml eller .mxl). Appen ritar noterna själv. Filen sparas bara här på enheten och skickas ingenstans.</p>
 <label class="nf">Välj notfil<input type="file" class="fil"></label><button class="inst" hidden style="width:100%;margin-top:12px">Lägg appen på hemskärmen</button><p class="le" role="alert" style="margin-top:14px"></p></section>
 <section id="stage" hidden>
-<header><h1 id="ti"></h1><button id="toplan">Övningsplan</button></header>
+<header><h1><button id="tb" aria-haspopup="dialog" aria-label="Byt låt"><span id="ti"></span></button></h1><button id="toplan">Övningsplan</button></header>
 <div id="score" tabindex="0" aria-label="Notbild"><div id="strip"><div id="cur"></div></div></div>
 <div id="fall"><canvas id="cv" aria-label="Fallande noter och klaviatur"></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="res" hidden aria-live="polite"></div>
@@ -89,7 +92,7 @@ main p{margin:0 0 14px;max-width:62ch}
  <div class="row"><input id="bpm" type="range" min="16" max="72" step="1" aria-label="Tempo"><output id="bo" for="bpm"></output><button id="back" hidden>Tillbaka</button><button id="demo" hidden>Visa exempel</button><button id="go">Spela</button><button id="midi" hidden>Anslut piano</button></div>
  <details><summary>Fler inställningar</summary>
   <button class="inst" hidden style="width:100%;margin-bottom:6px">Lägg appen på hemskärmen</button>
-  <button id="byt" style="width:100%;margin-bottom:6px">Byt stycke eller öppna ett nytt</button>
+  <button id="byt" style="width:100%;margin-bottom:6px">Byt låt</button>
   <button id="mic" hidden style="width:100%;margin-bottom:6px">Lyssna med mikrofonen</button>
   <label>Ljud <select id="snd"><option value="all">Båda händerna</option><option value="mine">Bara handen jag övar</option><option value="other">Bara andra handen</option><option value="none">Inga toner</option></select></label>
   <label><input type="checkbox" id="met">Metronom</label>
@@ -98,6 +101,10 @@ main p{margin:0 0 14px;max-width:62ch}
  </details>
 </div>
 </section>
+<dialog id="songs" aria-labelledby="sh"><div class="top"><h2 id="sh">Byt låt</h2><button id="sx">Stäng</button></div>
+<ul class="pcs" id="pcs"></ul>
+<label class="nf">Lägg till en låt<input type="file" class="fil"></label><p class="le" role="alert"></p>
+<p>Välj en notfil i formatet MusicXML. Den sparas bara här på enheten och ligger sedan kvar i listan.</p></dialog>
 <main id="plan" hidden>
 <h2>Övningsplan</h2>
 <p>Ta ett kort avsnitt i taget: vänster hand, höger hand, ihop långsamt, och först därefter i tempo. Markera det du klarar tre gånger i rad utan fel. Byt avsnitt efter några minuter i stället för att nöta samma.</p>
@@ -105,10 +112,7 @@ main p{margin:0 0 14px;max-width:62ch}
 <div class="row" style="margin-bottom:18px"><button id="pick">Välj avsnitt åt mig</button><span id="save"></span></div>
 <div id="parts"></div>
 <p id="pnote" style="border-top:1px solid var(--line);padding-top:16px"></p>
-<h2 id="stycken">Stycken</h2>
-<p>Öppna fler stycken som MusicXML. Noterna sparas bara här på enheten.</p>
-<ul class="pcs" id="pcs"></ul>
-<label class="nf">Öppna en notfil<input type="file" class="fil"></label><p class="le" role="alert" style="margin-top:14px"></p>
+
 <h2>Pianoörat</h2>
 <p>Koppla ett digitalpiano till telefonen med USB och välj Pianoörat. Spela avsnittet i ditt eget tempo. När du är klar markeras fel och missade toner i notbilden, och du får en sak att öva på.</p>
 <p>Örat hör toner, rytm, jämnhet och balans mellan händerna. Det bedömer inte frasering eller uttryck.</p>
@@ -420,7 +424,7 @@ for(const k of["met","up"])$(k).onchange=e=>{st[k]=e.target.checked;store.put()}
 const bars=Array.from({length:NB},(_,i)=>`<option value="${i+1}">${lbl(i+1)}</option>`).join("");$("fr").innerHTML=$("to").innerHTML=bars;
 $("fr").onchange=e=>{stop();st.from=+e.target.value;st.to=Math.max(st.to,st.from);custom()};
 $("to").onchange=e=>{stop();st.to=+e.target.value;st.from=Math.min(st.from,st.to);custom()};
-$("byt").onclick=()=>$("stycken").scrollIntoView();$("toplan").onclick=()=>$("plan").scrollIntoView();
+$("byt").onclick=$("tb").onclick=()=>{stop();$("songs").showModal()};$("toplan").onclick=()=>$("plan").scrollIntoView();
 $("parts").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go){setPart(+b.dataset.go);$("stage").scrollIntoView();return}
   const p=+b.dataset.p,k=+b.dataset.k,a=[0,1,2,3].map(i=>!!(st.marks[p]||[])[i]);a[k]=!a[k];st.marks={...st.marks,[p]:a};b.setAttribute("aria-pressed",a[k]);store.put();push(p)};
 $("pick").onclick=()=>{const c=i=>(st.marks[i]||[]).filter(Boolean).length,o=PARTS.map((_,i)=>i).filter(i=>i!==st.part&&c(i)<4);
@@ -481,7 +485,9 @@ async function musicxml(xml,filename){
   const q=s=>doc.querySelector(s)?.textContent.trim().replace(/\s+/g," ")||"",parts=piano(doc),ms=[...parts[0].children].filter(m=>m.nodeName==="measure"),NB=ms.length;
   let plan=null;try{plan=JSON.parse(q('miscellaneous-field[name="ovningspiano"]')||"null")}catch{}
   const titel=String(plan?.title||q("work-title")||q("movement-title")||[...doc.querySelectorAll("credit")].map(c=>c.querySelector("credit-type")?.textContent==="title"&&c.querySelector("credit-words")?.textContent).find(Boolean)||filename.replace(/\.[^.]+$/,"")).slice(0,120);
-  let bt=12;const beats=ms.map(m=>{const t=m.querySelector("attributes > time");if(t){const a=parseInt(t.querySelector("beats")?.textContent),b=parseInt(t.querySelector("beat-type")?.textContent);if(a>0&&b>0)bt=a%3===0&&a>3&&b>=8?144/b:48/b}return bt});
+  // står tempot i fjärdedelar räknas även halvtakt (2/2) i fjärdedelar
+  const fj=q("metronome > beat-unit")==="quarter"&&!doc.querySelector("metronome > beat-unit-dot");
+  let bt=12;const beats=ms.map(m=>{const t=m.querySelector("attributes > time");if(t){const a=parseInt(t.querySelector("beats")?.textContent),b=parseInt(t.querySelector("beat-type")?.textContent);if(a>0&&b>0)bt=a%3===0&&a>3&&b>=8?144/b:fj&&b===2?12:48/b}return bt});
   const hasTempo=!!doc.querySelector("sound[tempo],metronome per-minute"),upp=ms[0].getAttribute("number")==="0"||ms[0].getAttribute("implicit")==="yes";
   doc.querySelectorAll("part-name,part-abbreviation,part-name-display,part-abbreviation-display").forEach(e=>{if(e.nodeName.endsWith("display"))e.remove();else e.textContent=""});
   const tk=await engine();tk.resetOptions();
@@ -540,10 +546,14 @@ async function load(f){if(!f||busy)return;busy=true;tell("Ritar noterna…");awa
   catch(e){busy=false;tell(e instanceof Fel?e.message:"Filen gick inte att öppna.");if(!(e instanceof Fel))console.error(e)}}
 all(".fil").forEach(i=>i.addEventListener("change",()=>{const f=i.files[0];i.value="";load(f)}));
 
-async function list(now){const ids=(await db("readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith("p:")),ul=el("pcs");ul.textContent="";
-  for(const k of ids){const p=await get(k),li=document.createElement("li"),b=document.createElement("b");b.textContent=p.titel;li.append(b);const btn=(t,f)=>{const x=document.createElement("button");x.textContent=t;x.setAttribute("aria-label",t+" "+p.titel);x.onclick=()=>f(x);li.append(x)};
-    if(p.id===now){const s=document.createElement("span");s.textContent="Öppet";li.append(s)}else{btn("Öppna",async()=>{await put(p.id,"nu");scrollTo(0,0);location.reload()});btn("Ta bort",async x=>{if(x.dataset.sure){await del(k);list(now)}else{x.dataset.sure=1;x.textContent="Säker?";setTimeout(()=>{delete x.dataset.sure;x.textContent="Ta bort"},4000)}})}
+async function list(now){const ps=[];for(const k of(await db("readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith("p:")))ps.push(await get(k));ps.sort((a,b)=>a.titel.localeCompare(b.titel,"sv"));const ul=el("pcs");ul.textContent="";
+  for(const p of ps){const li=document.createElement("li"),b=document.createElement("button"),t=document.createElement("b"),i=document.createElement("span");b.className="lat";t.textContent=p.titel;
+    i.textContent=[p.id===now?"Öppen nu":"",p.D.bars.length-(p.D.upp?1:0)+" takter",/Arrangemang: [^.]+/.exec(p.not)?.[0]].filter(Boolean).join(" · ");b.append(t,i);li.append(b);
+    if(p.id===now){b.setAttribute("aria-current","true");b.onclick=()=>el("songs").close()}
+    else{b.onclick=async()=>{await put(p.id,"nu");scrollTo(0,0);location.reload()};
+      const x=document.createElement("button");x.textContent="Ta bort";x.setAttribute("aria-label","Ta bort "+p.titel);x.onclick=async()=>{if(x.dataset.sure){await del("p:"+p.id);list(now)}else{x.dataset.sure=1;x.textContent="Säker?";setTimeout(()=>{delete x.dataset.sure;x.textContent="Ta bort"},4000)}};li.append(x)}
     ul.append(li)}}
+el("sx").onclick=()=>el("songs").close();el("songs").addEventListener("click",e=>{if(e.target===el("songs")){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)e.target.close()}});
 async function start(){let p=null;try{let n=await get("nu");
     if(legacy(n)){p=upgrade(n);await put(p,"p:"+p.id);await put(p.id,"nu")}else if(typeof n==="string")p=await get("p:"+n);
     if(!p){const k=(await db("readonly",s=>s.getAllKeys())).find(k=>String(k).startsWith("p:"));if(k)p=await get(k)}}catch(e){console.error(e)}
