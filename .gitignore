@@ -1,0 +1,5 @@
+# noterna ska aldrig ligga här
+*.noter.json
+*.pdf
+*.png
+*.mei
