@@ -1,0 +1,30 @@
+{
+ "id": "/ovningspiano/",
+ "name": "Övningspiano",
+ "short_name": "Övningspiano",
+ "description": "Övningsverktyg med pianoöra via MIDI",
+ "lang": "sv",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e2a32",
+ "theme_color": "#0e2a32",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
