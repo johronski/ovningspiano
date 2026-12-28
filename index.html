@@ -274,6 +274,17 @@ let noteT;function note(s){$("msg").textContent=s;clearTimeout(noteT);noteT=setT
 
 /* pianoörat: jämför det spelade med noterna. perf: [tid i ms, midi, anslag] */
 function analyse(perf,score,from,to,hand){
+  const r=align(perf,score,from,to,hand);if(hand==="B")return r;
+  // toner som står i noterna för den andra handen, inom ett slag från rätt ställe, är inte fel
+  const b=align(perf,score,from,to,"B"),m=b.errs.length<r.errs.length?b:r,at=[],mineAt=new Set(score.filter(n=>n[4]===hand).map(n=>n[0]+" "+n[2])),own=new Set,used=new Set,gone=new Set;
+  for(const h of m.hit)if(mineAt.has(h[0][0]+" "+h[0][2]))own.add(h[3]);else{used.add(h[0]);gone.add(h[3])}
+  for(const h of[...m.hit].sort((p,q)=>p[1]-q[1])){const l=at[at.length-1];if(!l||h[1]-l[0]>40&&h[0][0]>l[1])at.push([h[1],h[0][0]])}
+  if(!at.length)return r;const sl=m.slope||60000/st.bpm/12;
+  const tick=x=>{let i=at.findIndex(a=>a[0]>x);if(i===0)return at[0][1]-(at[0][0]-x)/sl;if(i<0){const l=at[at.length-1];return l[1]+(x-l[0])/sl}const p=at[i-1],q=at[i];return p[1]+(x-p[0])/(q[0]-p[0])*(q[1]-p[1])};
+  const oth=score.filter(n=>n[4]!==hand&&n[0]>=BS[from-1]-12&&n[0]<BS[to]+12);
+  for(const p of[...perf].sort((a,b)=>a[0]-b[0])){if(own.has(p)||gone.has(p))continue;const t=tick(p[0]);let c=null;for(const n of oth)if(n[2]===p[1]&&!used.has(n)&&Math.abs(n[0]-t)<=beat(bar(n[0]))+.5&&(!c||Math.abs(n[0]-t)<Math.abs(c[0]-t)))c=n;if(c){used.add(c);gone.add(p)}}
+  if(!gone.size)return r;const res=align(perf.filter(p=>!gone.has(p)),score,from,to,hand);res.other=gone.size;return res}
+function align(perf,score,from,to,hand){
   const A=BS[from-1],B=BS[to],G=[],P=[];
   for(const n of score)if(n[0]>=A&&n[0]<B&&(hand==="B"||n[4]===hand)){const g=G[G.length-1];if(g&&g.t===n[0]){if(!g.n.some(q=>q[2]===n[2]))g.n.push(n)}else G.push({t:n[0],n:[n]})}
   for(const p of[...perf].sort((a,b)=>a[0]-b[0])){const g=P[P.length-1];if(g&&p[0]-g.s<40)g.n.push(p);else P.push({s:p[0],n:[p]})}
@@ -291,7 +302,7 @@ function analyse(perf,score,from,to,hand){
     if(ok>=run.length*.75){redo.push({t:G[Math.min(at,I-1)].t});run.forEach(z=>skip.add(z[2]))}}a=b-1}
   const first=i,errs=[],hit=[];let lastT=A,good=0,want=0;
   for(const[i,a,j,b]of path){if(!a&&skip.has(j))continue;const s=[];for(let q=i;q<i+a;q++)s.push(...G[q].n);const ps=[];for(let q=j;q<j+b;q++)ps.push(...P[q].n);want+=s.length;const miss=[];
-    for(const n of s){const k=ps.findIndex(p=>p[1]===n[2]);if(k>=0){hit.push([n,ps[k][0],ps[k][2]]);ps.splice(k,1);good++}else miss.push(n)}
+    for(const n of s){const k=ps.findIndex(p=>p[1]===n[2]);if(k>=0){hit.push([n,ps[k][0],ps[k][2],ps[k]]);ps.splice(k,1);good++}else miss.push(n)}
     for(const n of miss){let k=-1;ps.forEach((p,q)=>{if(Math.abs(p[1]-n[2])<=12&&(k<0||Math.abs(p[1]-n[2])<Math.abs(ps[k][1]-n[2])))k=q});if(k>=0){errs.push({k:"fel",n,t:n[0],played:ps[k][1]});ps.splice(k,1)}else errs.push({k:"missad",n,t:n[0]})}
     if(s.length)lastT=s[0][0];for(const p of ps)errs.push({k:"extra",t:lastT,played:p[1]})}
   for(let q=errs.length-1;q>=0;q--)if(errs[q].k==="extra"&&(redo.some(z=>Math.abs(z.t-errs[q].t)<=48)||(D.gr||[]).some(z=>z[1]===errs[q].played&&Math.abs(z[0]-bar(errs[q].t))<=1)))errs.splice(q,1);
@@ -308,7 +319,7 @@ function analyse(perf,score,from,to,hand){
   // balans mellan melodi och trioler, takt för takt
   const bal=[];if(hand==="B")for(let m=from;m<=to;m++){const v=hit.filter(h=>bar(h[0][0])===m),ld=med(v.filter(h=>h[0][4]==="L").map(h=>h[0][1]));if(!(ld>0&&ld<=6))continue;const a=v.filter(h=>h[0][4]==="R"&&h[0][1]!==ld),b=v.filter(h=>h[0][4]==="L"&&h[0][1]===ld);const mean=q=>q.reduce((s,h)=>s+h[2],0)/q.length;
     if(a.length&&b.length>5&&mean(a)-mean(b)<4)bal.push({m,d:mean(a)-mean(b)})}
-  return{errs,redo,late,stops,dot,bal,good,want,bpm:slope?Math.round(60000/(slope*12)):0,even:dev.length>5?med(dev):null,first:G[first]?.t,last:lastT,done:e===I,n:perf.length}
+  return{hit,slope,errs,redo,late,stops,dot,bal,good,want,bpm:slope?Math.round(60000/(slope*12)):0,even:dev.length>5?med(dev):null,first:G[first]?.t,last:lastT,done:e===I,n:perf.length}
 }
 
 /* MIDI */
@@ -326,7 +337,7 @@ function onMidi(e){const[a,m,v]=e.data,k=a&240;if(k===144&&v>0){down.set(m,v);st
 function struck(m,v,t){
   if(st.mode==="S"&&steps.length){const w=[...new Set(N.filter(n=>n[0]===steps[si]&&mine(n)).map(n=>n[2]))];
     if(w.includes(m)){got.add(m);if(w.every(q=>got.has(q))){got=new Set;clearTimeout(noteT);noteT=0;go(1,true)}}
-    else{const n=N.find(n=>n[0]===steps[si]&&mine(n)&&!got.has(n[2]));if(n)note("Du spelade "+NN[m%12]+". Här ska det vara "+n[3]+".")}}
+    else{const n=N.find(n=>n[0]===steps[si]&&mine(n)&&!got.has(n[2]));if(n&&!N.some(q=>!mine(q)&&q[2]===m&&Math.abs(q[0]-steps[si])<=beat(bar(q[0]))))note("Du spelade "+NN[m%12]+". Här ska det vara "+n[3]+".")}}
   if(st.mode==="E"&&!result){if(!rec.length){fol=0;sg=[...new Set(N.filter(n=>n[0]>=t0()&&n[0]<t1()&&mine(n)).map(n=>n[0]))].sort((a,b)=>a-b)}rec.push([t,m,v]);
     for(let k=fol;k<Math.min(fol+6,sg.length);k++)if(N.some(n=>n[0]===sg[k]&&n[2]===m&&mine(n))){fol=k+1;pos=sg[k];break}
     clearTimeout(endT);endT=setTimeout(finish,fol>=sg.length?1500:5000);if(rec.length===1)ui();draw()}}
@@ -355,8 +366,8 @@ function advise(r){
 function showResult(ex){
   const r=result,ad=advise(r),wrong=r.errs.length,key=st.from+"-"+st.to+st.hand,prev=st.hist[key],part=!r.done&&r.last<t1()-24;
   if(!ex){st.hist={...st.hist,[key]:{e:wrong,b:r.bpm}};store.put()}
-  $("res").innerHTML=`<h2>${ad?"Öva på: "+ad.t.toLowerCase():"Rätt toner och jämnt spel"}</h2><p>${ad?ad.p:"Höj tempot lite, eller ta nästa avsnitt."}${part?` Du spelade till takt ${lbl(bar(r.last))}.`:""}${ex?" Det här är ett påhittat exempel.":""}</p>
-  <ul><li><b>${r.good}/${r.want}</b>rätta toner</li><li><b>${wrong}</b>fel, missade och extra${prev&&!ex?`, förra gången ${prev.e}`:""}</li><li><b>${r.late.length+r.stops.length+r.redo.length}</b>ur takt, stopp eller omtag</li><li><b>${Math.round(r.bpm*U)}</b>i tempo, av ${Math.round(FULL*U)}</li></ul><div class="row">${ad?`<button id="fix" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Öva på det</button>`:`<button id="nx" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Nästa avsnitt</button>`}${ex?`<button id="cls">Stäng</button>`:""}</div>`;
+  const oh=st.hand==="R"?"vänster":"höger",only=r.other&&!r.good;$("res").innerHTML=`<h2>${only?`Jag hörde bara ${oh} hand`:ad?"Öva på: "+ad.t.toLowerCase():"Rätt toner och jämnt spel"}</h2><p>${only?`Du har valt ${st.hand==="R"?"höger":"vänster"} hand.`:ad?ad.p:"Höj tempot lite, eller ta nästa avsnitt."}${r.other&&!only?` Du spelade även ${oh} hand. Det räknas inte som fel.`:""}${part?` Du spelade till takt ${lbl(bar(r.last))}.`:""}${ex?" Det här är ett påhittat exempel.":""}</p>
+  <ul><li><b>${r.good}/${r.want}</b>rätta toner</li><li><b>${wrong}</b>fel, missade och extra${prev&&!ex?`, förra gången ${prev.e}`:""}</li><li><b>${r.late.length+r.stops.length+r.redo.length}</b>ur takt, stopp eller omtag</li><li><b>${Math.round(r.bpm*U)}</b>i tempo, av ${Math.round(FULL*U)}</li></ul><div class="row">${ad?`<button id="fix" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Öva på det</button>`:`<button id="nx" style="flex:1;background:var(--ink);color:#0e2a32;font-weight:700">Nästa avsnitt</button>`}${ex?`<button id="cls">Stäng</button>`:""}</div>${r.other?`<button id="two" style="width:100%;margin-top:8px">Bedöm båda händerna</button>`:""}`;const two=$("two");if(two)two.onclick=()=>{st.hand="B";syncStep();result=analyse(rec,N,st.from,st.to,"B");showResult()};
   pos=ad?Math.max(t0(),BS[ad.m-1]):t0();userScroll=0;ui();marks();draw();
   const c=$("cls");if(c)c.onclick=again;const nx=$("nx");if(nx)nx.onclick=()=>setPart(st.part+1);
   const f=$("fix");if(f)f.onclick=()=>{const b=Math.max(LOB,Math.round((r.bpm||st.bpm)*.75));st.hand=ad.h;st.from=ad.a||ad.m;st.to=ad.m;if(ad.met){st.met=true;$("met").checked=true}st.bpm=Math.min(HIB,b);showBpm();setMode("P");custom()}}

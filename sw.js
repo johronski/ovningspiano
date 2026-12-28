@@ -1,5 +1,5 @@
 // Appen fungerar utan nät. Noterna och markeringarna ligger inte här utan i webbläsarens egen lagring.
-const PRE="ovningspiano-",CACHE=PRE+"2cb1b8911c",VRV=PRE+"verovio-6.5.0",FILES=["./", "manifest.webmanifest", "icons/192.png", "icons/512.png", "fonts/alegreya-sans-400.woff2", "fonts/alegreya-sans-500.woff2", "fonts/alegreya-sans-700.woff2", "fonts/spectral-500.woff2"];
+const PRE="ovningspiano-",CACHE=PRE+"de0184804a",VRV=PRE+"verovio-6.5.0",FILES=["./", "manifest.webmanifest", "icons/192.png", "icons/512.png", "fonts/alegreya-sans-400.woff2", "fonts/alegreya-sans-500.woff2", "fonts/alegreya-sans-700.woff2", "fonts/spectral-500.woff2"];
 addEventListener("install",e=>{skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
 addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PRE)&&k!==CACHE&&k!==VRV)await caches.delete(k);await clients.claim()})()));
 addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
