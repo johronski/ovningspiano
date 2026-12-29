@@ -3793,7 +3793,7 @@
     </measure>
     
     <measure implicit="no" number="12">
-      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <note>
         <pitch>
           <step>G</step>
           <alter>0</alter>
@@ -3810,7 +3810,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><bass><bass-step>A</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
+      <note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3829,7 +3829,7 @@
       <backup>
         <duration>40320</duration>
       </backup>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <alter>0</alter>
@@ -4037,7 +4037,7 @@
           <tuplet number="1" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><bass><bass-step>A</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -17791,7 +17791,7 @@
     </measure>
     
     <measure implicit="no" number="51">
-      <harmony placement="above"><root><root-step>C</root-step><root-alter>1</root-alter></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
+      <note>
         <pitch>
           <step>C</step>
           <alter>1</alter>
@@ -17822,7 +17822,7 @@
       <backup>
         <duration>40320</duration>
       </backup>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step><root-alter>1</root-alter></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>C</step>
           <alter>1</alter>
