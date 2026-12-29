@@ -116,7 +116,7 @@ main p{margin:0 0 14px;max-width:62ch}
 <h2>Pianoörat</h2>
 <p>Koppla ett digitalpiano till telefonen med USB och välj Pianoörat. Spela avsnittet i ditt eget tempo. När du är klar markeras fel och missade toner i notbilden, och du får en sak att öva på.</p>
 <p>Örat hör toner, rytm, jämnhet och balans mellan händerna. Det bedömer inte frasering eller uttryck.</p>
-<p style="color:var(--dim);font-size:15px">Noterna ritas med <a href="verovio/LICENS.txt" style="color:inherit">Verovio</a> (LGPL-3.0). Månskenssonaten (original): avskrift av Stewart Holmes, <a href="noter/LICENS.txt" style="color:inherit">Mutopia, CC BY-SA 2.5</a>, med ändringar.</p>
+<p style="color:var(--dim);font-size:15px">Noterna ritas med <a href="verovio/LICENS.txt" style="color:inherit">Verovio</a> (LGPL-3.0). Månskenssonaten (original): avskrift av Stewart Holmes, <a href="noter/LICENS.txt" style="color:inherit">Mutopia, CC BY-SA 2.5</a>, med ändringar. Flygelljud: Salamander Grand Piano av Alexander Holm, <a href="ljud/LICENS.txt" style="color:inherit">CC BY 3.0</a>, kortade toner.</p>
 </main>
 <script>
 const MOON=[
@@ -215,18 +215,40 @@ function draw(){
 
 /* ljud */
 let wave;
-function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();master=ac.createDynamicsCompressor();const v=ac.createGain();v.gain.value=.8;master.connect(v).connect(ac.destination);
+function audio(){if(!ac){ac=new(window.AudioContext||webkitAudioContext)();master=ac.createDynamicsCompressor();const v=ac.createGain();v.gain.value=.48;master.connect(v).connect(ac.destination);
   const a=[0,1,.55,.28,.2,.1,.08,.05,.03,.02];wave=ac.createPeriodicWave(new Float32Array(a.length),new Float32Array(a))}
   if(ac.state!=="running")ac.resume();return ac}
-function tone(m,t,dur,vol){const f=440*2**((m-69)/12),o=ac.createOscillator(),e=ac.createGain(),lp=ac.createBiquadFilter(),ring=Math.max(dur,.5)+.5;
+function synt(m,t,dur,vol){const f=440*2**((m-69)/12),o=ac.createOscillator(),e=ac.createGain(),lp=ac.createBiquadFilter(),ring=Math.max(dur,.5)+.5;
   o.setPeriodicWave(wave);o.frequency.value=f;lp.type="lowpass";lp.frequency.setValueAtTime(Math.min(9000,f*7+500),t);lp.frequency.exponentialRampToValueAtTime(f*2+200,t+1.2);
   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.006);e.gain.exponentialRampToValueAtTime(vol*.35,t+.7);e.gain.exponentialRampToValueAtTime(vol*.12,t+Math.max(.8,ring-.3));e.gain.linearRampToValueAtTime(0,t+Math.max(.81,ring));
   o.connect(lp).connect(e).connect(master);o.start(t);o.stop(t+Math.max(.85,ring)+.05);live.add(e);o.onended=()=>live.delete(e)}
+/* flygeln: var tredje ton är inspelad och de andra stäms om en halvton. Tills alla är hämtade spelar synt() */
+const flygel={};let klar=false,fut;
+(async()=>{const oc=new OfflineAudioContext(1,1,44100),k=[...new Set(N.map(n=>Math.max(21,Math.min(108,Math.round(n[2]/3)*3))))];
+  await Promise.all(k.map(async m=>{const a=await fetch("ljud/"+m+".mp3");if(!a.ok)throw Error("ljud "+m);const b=await oc.decodeAudioData(await a.arrayBuffer()),d=b.getChannelData(0);
+    let max=0,i=0;for(let q=0;q<22050;q++)max=Math.max(max,Math.abs(d[q]));while(Math.abs(d[i])<max*.05)i++;flygel[m]={b,t:Math.max(0,i/b.sampleRate-.004)}}));klar=true})().catch(()=>{}); // t: tystnaden före anslaget
+function tone(m,t,dur,vol){if(!klar)return synt(m,t,dur,vol);
+  if(!fut){fut=ac.createGain();fut.gain.value=2.8;const l=ac.createDynamicsCompressor();l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;fut.connect(l).connect(ac.destination)}
+  const k=Math.max(21,Math.min(108,Math.round(m/3)*3)),f=flygel[k],s=ac.createBufferSource(),e=ac.createGain(),lp=ac.createBiquadFilter(),v=2**((m-k)/12),slut=t+Math.min(Math.max(dur,.12),(f.b.duration-f.t)/v-1);
+  s.buffer=f.b;s.playbackRate.value=v;lp.type="lowpass";lp.Q.value=0;lp.frequency.value=2500+vol*20000;e.gain.value=0;e.gain.setValueAtTime(vol,t);e.gain.setTargetAtTime(0,slut,.2);
+  s.connect(lp).connect(e).connect(fut);s.start(t,f.t);s.stop(slut+1.6);live.add(e);s.onended=()=>live.delete(e)}
+/* spelsätt: melodin starkast, tonerna binds ihop och i Månskenssonaten ligger pedalen till nästa bas- eller ackordbyte. Tempot är jämnt */
+const SPEL=new Map,PEDAL=p.id.startsWith("mansken");{
+  const topp={},nasta=new Map,hog=[];for(const n of N)if(n[4]==="R")topp[n[0]]=Math.max(topp[n[0]]||0,n[2]);
+  const triol=n=>Math.abs(n[1]-4)<.1,ord=[...N].sort((a,b)=>a[0]-b[0]),byten=[];
+  for(let i=ord.length-1;i>=0;){let j=i;while(j>=0&&ord[j][0]===ord[i][0]){const x=hog[ord[j][2]];if(x!==undefined)nasta.set(ord[j],x);j--}for(let q=j+1;q<=i;q++)hog[ord[q][2]]=ord[q][0];i=j} // när samma tangent slås an igen
+  if(PEDAL){const b=new Set(BS);for(const n of N)if(n[4]==="L"&&n[1]>=12)b.add(n[0]);
+    for(let m=0;m<NB;m++){const h=(BS[m]+BS[m+1])/2,t=N.filter(n=>triol(n)&&n[0]>=BS[m]&&n[0]<BS[m+1]),a=new Set(t.filter(n=>n[0]<h).map(n=>n[2]%12));if(t.some(n=>n[0]>=h&&!a.has(n[2]%12)))b.add(h)}
+    byten.push(...[...b].sort((x,y)=>x-y))}
+  for(const n of N){const mel=n[4]==="R"&&n[2]===topp[n[0]]&&!triol(n)||PEDAL&&n[4]==="L"&&(n[1]===3||n[1]===9||N.some(q=>q[4]==="L"&&q[1]===3&&q[2]===n[2]&&q[0]+3===n[0])),b=byten.find(x=>x>n[0]+1e-6),q=nasta.get(n);let e=Math.max(n[0]+n[1],b??0);const om=q!==undefined&&q<=e+1;if(om)e=q;
+    const fras=.5-.5*Math.cos(6.283*(bar(n[0])-1+(n[0]-BS[bar(n[0])-1])/(BS[bar(n[0])]-BS[bar(n[0])-1]))/4);
+    SPEL.set(n,{d:e-n[0],om,mel,v:(mel?.27:triol(n)?.12:.155)*(.88+.24*fras)})}}
+const langd=n=>{const q=SPEL.get(n);return q.d*spt()+(q.om?0:PEDAL?.12:.07)};
 const live=new Set;
 function hush(){for(const e of live){try{e.gain.cancelScheduledValues(ac.currentTime);e.gain.setTargetAtTime(0,ac.currentTime,.04)}catch{}}}
 function click(t,hi){const o=ac.createOscillator(),e=ac.createGain();o.type="triangle";o.frequency.value=hi?1500:1000;e.gain.setValueAtTime(.35,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(e).connect(master);o.start(t);o.stop(t+.06)}
 const heard=n=>st.snd==="all"||st.snd==="mine"&&mine(n)||st.snd==="other"&&!mine(n);
-const vol=n=>(n[4]==="R"&&n[1]>8||n[1]===3||n[1]===9?.3:.19);
+const vol=n=>SPEL.get(n).v*(st.snd==="all"||SPEL.get(n).mel?1:1.3);
 
 /* spela med */
 const spt=()=>60/st.bpm/12;
@@ -243,7 +265,7 @@ function sched(){
       if(st.up&&st.bpm<HIB){st.bpm=Math.min(HIB,st.bpm+2);showBpm();store.put()}
       last={time:e,tick:t0()};anchors.push({...last,spt:spt()});build(t0());continue}
     const[t,n]=evs[ei],w=last.time+(t-last.tick)*spt();if(w>ac.currentTime+.2)return;
-    if(w>ac.currentTime-.05){if(n){if(heard(n))tone(n[2],Math.max(w,ac.currentTime),n[1]*spt(),vol(n))}else if(st.met)click(Math.max(w,ac.currentTime),BS.includes(t))}
+    if(w>ac.currentTime-.05){if(n){if(heard(n))tone(n[2],Math.max(w,ac.currentTime),langd(n),vol(n))}else if(st.met)click(Math.max(w,ac.currentTime),BS.includes(t))}
     last={time:w,tick:t};ei++}}
 function loop(){if(!playing)return;const c=ac.currentTime;while(anchors.length>1&&anchors[1].time<=c)anchors.shift();const a=anchors[0];pos=Math.min(t1(),a.tick+(c-a.time)/a.spt);draw();requestAnimationFrame(loop)}
 function stop(){if(!playing)return;playing=false;clearInterval(timer);hush();lock?.release?.();lock=null;pos=Math.max(t0(),Math.min(pos,t1()-1));pos=beatAt(pos);ui();draw()}

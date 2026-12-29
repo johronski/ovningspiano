@@ -1,0 +1,4 @@
+Salamander Grand Piano V3 av Alexander Holm. Flygel: Yamaha C5.
+Källa: https://archive.org/details/SalamanderGrandPianoV3 via npm-paketet @audio-samples/piano-mp3-velocity10 1.0.5 (Jan Forst)
+Licens: Creative Commons Erkännande 3.0 (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Ändringar: bara en anslagsstyrka (10 av 16), tonerna är kortade och filerna är döpta efter midinummer.
