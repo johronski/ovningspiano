@@ -96,6 +96,7 @@ main p{margin:0 0 14px;max-width:62ch}
   <button id="byt" style="width:100%;margin-bottom:6px">Byt låt</button>
   <button id="mic" hidden style="width:100%;margin-bottom:6px">Lyssna med mikrofonen</button>
   <label>Ljud <select id="snd"><option value="all">Båda händerna</option><option value="mine">Bara handen jag övar</option><option value="other">Bara andra handen</option><option value="none">Inga toner</option></select></label>
+  <label style="margin-top:6px">Klang <select id="klang"><option value="mjuk">Mjuk och bunden</option><option value="klar">Tydlig</option></select></label>
   <label><input type="checkbox" id="met">Metronom</label>
   <label><input type="checkbox" id="up">Höj tempot 2 slag per minut efter varje varv</label>
   <label>Från takt <select id="fr"></select> till <select id="to"></select></label>
@@ -145,7 +146,7 @@ $("ti").textContent=p.titel;$("pnote").textContent=p.not||"";$("pnote").hidden=!
 const MARKS=["Vänster","Höger","Ihop","I tempo"];
 // noter: [tick, längd, midi, namn, hand]
 const N=D.notes,X=D.x,SYS=D.sys;
-const st={part:0,from:PARTS[0][0],to:PARTS[0][1],hand:N.some(n=>n[4]==="L")?"R":"B",mode:"P",bpm:Math.round(FULL*.6),snd:"all",met:false,up:false,marks:{},drag:false,midi:false,hist:{}};
+const st={part:0,from:PARTS[0][0],to:PARTS[0][1],hand:N.some(n=>n[4]==="L")?"R":"B",mode:"P",bpm:Math.round(FULL*.6),snd:"all",klang:"mjuk",met:false,up:false,marks:{},drag:false,midi:false,hist:{}};
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch{return{}}},put(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}};
 const old=store.get();for(const k in st)if(typeof old[k]===typeof st[k])st[k]=old[k];
 if(!PARTS[st.part])st.part=0;if(!(st.from>=1&&st.to<=NB&&st.from<=st.to))[st.from,st.to]=PARTS[st.part];st.bpm=Math.max(LOB,Math.min(HIB,st.bpm));$("bpm").min=LOB;$("bpm").max=HIB;
@@ -225,15 +226,22 @@ function synt(m,t,dur,vol){const f=440*2**((m-69)/12),o=ac.createOscillator(),e=
   e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.006);e.gain.exponentialRampToValueAtTime(vol*.35,t+.7);e.gain.exponentialRampToValueAtTime(vol*.12,t+Math.max(.8,ring-.3));e.gain.linearRampToValueAtTime(0,t+Math.max(.81,ring));
   o.connect(lp).connect(e).connect(master);o.start(t);o.stop(t+Math.max(.85,ring)+.05);live.add(e);o.onended=()=>live.delete(e)}
 /* flygeln: var tredje ton är inspelad och de andra stäms om en halvton. Tills alla är hämtade spelar synt() */
-const flygel={};let klar=false,fut;
+const flygel={};let klar=false,fut,rum;const RUM=.8,MJ=1;
 (async()=>{const oc=new OfflineAudioContext(1,1,44100),k=[...new Set(N.map(n=>Math.max(21,Math.min(108,Math.round(n[2]/3)*3))))];
   await Promise.all(k.map(async m=>{const a=await fetch("ljud/"+m+".mp3");if(!a.ok)throw Error("ljud "+m);const b=await oc.decodeAudioData(await a.arrayBuffer()),d=b.getChannelData(0);
     let max=0,i=0;for(let q=0;q<22050;q++)max=Math.max(max,Math.abs(d[q]));while(Math.abs(d[i])<max*.05)i++;flygel[m]={b,t:Math.max(0,i/b.sampleRate-.004)}}));klar=true})().catch(()=>{}); // t: tystnaden före anslaget
 function tone(m,t,dur,vol){if(!klar)return synt(m,t,dur,vol);
-  if(!fut){fut=ac.createGain();fut.gain.value=2.8;const l=ac.createDynamicsCompressor();l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;fut.connect(l).connect(ac.destination)}
+  if(!fut){fut=ac.createGain();fut.gain.value=2.8;const l=ac.createDynamicsCompressor();l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;fut.connect(l).connect(ac.destination);
+    // lätt rumsklang till den mjuka klangen: brus som dör ut på en dryg sekund, dovare mot slutet
+    const L=Math.round(ac.sampleRate*1.5),B=ac.createBuffer(2,L,ac.sampleRate),c=ac.createConvolver();rum=ac.createGain();rum.gain.value=st.klang==="mjuk"?RUM:0;
+    for(let q=0;q<2;q++){const d=B.getChannelData(q);let y=0;for(let i=Math.round(ac.sampleRate*.012);i<L;i++){const x=i/L;y+=(.45-.35*x)*((Math.random()*2-1)*Math.exp(-6*x)-y);d[i]=y}}
+    c.buffer=B;fut.connect(c).connect(rum).connect(l)}
+  const mjuk=st.klang==="mjuk";
   const k=Math.max(21,Math.min(108,Math.round(m/3)*3)),f=flygel[k],s=ac.createBufferSource(),e=ac.createGain(),lp=ac.createBiquadFilter(),v=2**((m-k)/12),slut=t+Math.min(Math.max(dur,.12),(f.b.duration-f.t)/v-1);
-  s.buffer=f.b;s.playbackRate.value=v;lp.type="lowpass";lp.Q.value=0;lp.frequency.value=2500+vol*20000;e.gain.value=0;e.gain.setValueAtTime(vol,t);e.gain.setTargetAtTime(0,slut,.2);
-  s.connect(lp).connect(e).connect(fut);s.start(t,f.t);s.stop(slut+1.6);live.add(e);s.onended=()=>live.delete(e)}
+  s.buffer=f.b;s.playbackRate.value=v;lp.type="lowpass";lp.Q.value=0;lp.frequency.value=mjuk?Math.max(650+vol*3200,440*2**((m-69)/12)*2):2500+vol*20000;e.gain.value=0;
+  if(mjuk){vol*=MJ;const b=Math.min(slut-t,1.6);e.gain.setValueAtTime(vol*.12,t);e.gain.linearRampToValueAtTime(vol*.8,t+.028);e.gain.exponentialRampToValueAtTime(vol*(.8+.65*b),t+Math.max(.03,b))}else e.gain.setValueAtTime(vol,t); // mjuk: hammarslaget rundas av och tonen hålls uppe längre
+  e.gain.setTargetAtTime(0,slut,mjuk?.32:.2);
+  s.connect(lp).connect(e).connect(fut);s.start(t,f.t);s.stop(slut+2.4);live.add(e);s.onended=()=>live.delete(e)}
 /* spelsätt: melodin starkast, tonerna binds ihop och i Månskenssonaten ligger pedalen till nästa bas- eller ackordbyte. Tempot är jämnt */
 const SPEL=new Map,PEDAL=p.id.startsWith("mansken");{
   const topp={},nasta=new Map,hog=[];for(const n of N)if(n[4]==="R")topp[n[0]]=Math.max(topp[n[0]]||0,n[2]);
@@ -245,7 +253,7 @@ const SPEL=new Map,PEDAL=p.id.startsWith("mansken");{
   for(const n of N){const mel=n[4]==="R"&&n[2]===topp[n[0]]&&!triol(n)||PEDAL&&n[4]==="L"&&(n[1]===3||n[1]===9||N.some(q=>q[4]==="L"&&q[1]===3&&q[2]===n[2]&&q[0]+3===n[0])),b=byten.find(x=>x>n[0]+1e-6),q=nasta.get(n);let e=Math.max(n[0]+n[1],b??0);const om=q!==undefined&&q<=e+1;if(om)e=q;
     const fras=.5-.5*Math.cos(6.283*(bar(n[0])-1+(n[0]-BS[bar(n[0])-1])/(BS[bar(n[0])]-BS[bar(n[0])-1]))/4);
     SPEL.set(n,{d:e-n[0],om,mel,v:(mel?.27:triol(n)?.12:.155)*(.88+.24*fras)})}}
-const langd=n=>{const q=SPEL.get(n);return q.d*spt()+(q.om?0:PEDAL?.12:.07)};
+const langd=n=>{const q=SPEL.get(n);const d=q.d*spt();return d+(q.om?0:st.klang==="mjuk"?Math.min(.24,d*.5):PEDAL?.12:.07)};
 const live=new Set;
 function hush(){for(const e of live){try{e.gain.cancelScheduledValues(ac.currentTime);e.gain.setTargetAtTime(0,ac.currentTime,.04)}catch{}}}
 function click(t,hi){const o=ac.createOscillator(),e=ac.createGain();o.type="triangle";o.frequency.value=hi?1500:1000;e.gain.setValueAtTime(.35,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(e).connect(master);o.start(t);o.stop(t+.06);live.add(e);o.onended=()=>live.delete(e)}
@@ -469,7 +477,7 @@ Promise.resolve(window.claude?.use?.("db")).then(db=>{if(!db)return;col=db.colle
   col.onSnapshot(s=>{for(const d of s.docs){const p=+String(d.id).slice(1),a=d.data()?.marks;if(PARTS[p]&&Array.isArray(a)&&!mineEdits[p])st.marks={...st.marks,[p]:a.slice(0,4).map(v=>v===true)}}store.put();if(!$("parts").contains(document.activeElement)||!document.activeElement.dataset.p)plan();else $("parts").querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",!!(st.marks[b.dataset.p]||[])[b.dataset.k]))},()=>{})}).catch(()=>{});
 
 /* start */
-isCustom=PARTS[st.part][0]!==st.from||PARTS[st.part][1]!==st.to;$("snd").value=st.snd;$("met").checked=st.met;$("up").checked=st.up;showBpm();
+isCustom=PARTS[st.part][0]!==st.from||PARTS[st.part][1]!==st.to;try{st.klang=localStorage.getItem("ovning.klang")==="klar"?"klar":"mjuk"}catch{}$("klang").value=st.klang;$("klang").onchange=e=>{st.klang=e.target.value;try{localStorage.setItem("ovning.klang",st.klang)}catch{}if(rum)rum.gain.value=st.klang==="mjuk"?RUM:0};$("snd").value=st.snd;$("met").checked=st.met;$("up").checked=st.up;showBpm();
 layScore();range();if(st.midi)midiOn(true);
 const ro=new ResizeObserver(()=>{layScore();marks();layKeys();draw()});ro.observe($("fall"));
 document.fonts?.ready.then(draw);
