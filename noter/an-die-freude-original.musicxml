@@ -15,7 +15,7 @@
       <supports element="stem" type="yes" />
       <supports element="accidental" type="yes" />
     </encoding>
-  <miscellaneous><miscellaneous-field name="ovningspiano">{"id": "freude-original", "title": "An die Freude (original)", "note": "Temat ur nionde symfonin, sats 4: de tre första gångerna det spelas, 72 takter. Överfört från orkesterpartituret till två händer, med en stämma i varje hand. Alla toner är Beethovens, men flera stämmor är utelämnade. Ackorden är tillagda. Källa: OpenScore Orchestra, CC0.", "parts": [[1, 4, "Temat börjar", "Båda händerna spelar samma melodi med en oktav emellan, som cellorna och basarna gör. Öva en hand i taget. Melodin går nästan bara stegvis."], [5, 8, "Samma fras, nytt slut", "Bara sista takten skiljer sig från takt 4: här landar melodin på D."], [9, 12, "Mellandelen", "Åttondelarna F♯–G i takt 10 och 11 är det svåra, ta dem långsamt. I takt 12 hoppar melodin ner till A och upp till F♯."], [12, 16, "Den tidiga inledningen", "F♯ på sista slaget i takt 12 är bundet till takt 13. Temat börjar alltså ett slag för tidigt. Håll kvar tonen och räkna högt."], [17, 24, "Mellandelen en gång till", "Samma toner som takt 9–16. Spela dem utan att stanna mellan raderna."], [25, 28, "Två olika stämmor", "Höger hand har temat en oktav högre. Vänster får en egen basstämma, så öva den ensam tills den sitter."], [29, 32, "Basen vandrar", "I takt 31 går vänster hand ner i åttondelar medan melodin ligger lugnt. Öva takt 31 för sig."], [33, 36, "Mellandelen med bas", "Basen klättrar från G till B i takt 35 och 36. Lyssna efter A♯, som leder upp till B."], [36, 40, "Den tidiga inledningen igen", "Bundet F♯ i höger. Vänster har ett C utan förtecken i takt 37, det ger en ny färg."], [41, 48, "Repris av mellandelen", "Nästan samma toner som takt 33–40. Kan du dem, är det här mest genomspelning."], [49, 52, "Violinerna tar över", "Temat ligger ännu en oktav upp. Vänster hand läser G-klav här och spelar det som var basstämma i takt 25–28, två oktaver högre."], [53, 56, "Sång i båda händerna", "Vänster hand är lika viktig som höger. Låt båda sjunga, men melodin lite starkare."], [57, 60, "Stegringen", "Vänster går från G i takt 57 till D i takt 60. Börja svagt och låt det växa i takt 60."], [60, 64, "Svagt igen", "Beethoven skriver crescendo och sedan plötsligt svagt i takt 61. Överdriv skillnaden."], [65, 72, "Sista varvet", "Samma toner som takt 57–64, utom de sista. Spela hela vägen till slutet utan stopp."]]}</miscellaneous-field></miscellaneous></identification>
+  <miscellaneous><miscellaneous-field name="ovningspiano">{"id": "freude-original", "title": "An die Freude (original)", "note": "Temat ur nionde symfonin, sats 4: de tre första gångerna det spelas, 72 takter. Överfört från orkesterpartituret till två händer, med en stämma i varje hand. Alla toner är Beethovens, men flera stämmor är utelämnade. Ackorden är tillagda. I takt 1–24 spelar Beethoven bara melodin, så ackorden där är ett förslag. Källa: OpenScore Orchestra, CC0.", "parts": [[1, 4, "Temat börjar", "Båda händerna spelar samma melodi med en oktav emellan, som cellorna och basarna gör. Öva en hand i taget. Melodin går nästan bara stegvis."], [5, 8, "Samma fras, nytt slut", "Bara sista takten skiljer sig från takt 4: här landar melodin på D."], [9, 12, "Mellandelen", "Åttondelarna F♯–G i takt 10 och 11 är det svåra, ta dem långsamt. I takt 12 hoppar melodin ner till A och upp till F♯."], [12, 16, "Den tidiga inledningen", "F♯ på sista slaget i takt 12 är bundet till takt 13. Temat börjar alltså ett slag för tidigt. Håll kvar tonen och räkna högt."], [17, 24, "Mellandelen en gång till", "Samma toner som takt 9–16. Spela dem utan att stanna mellan raderna."], [25, 28, "Två olika stämmor", "Höger hand har temat en oktav högre. Vänster får en egen basstämma, så öva den ensam tills den sitter."], [29, 32, "Basen vandrar", "I takt 31 går vänster hand ner i åttondelar medan melodin ligger lugnt. Öva takt 31 för sig."], [33, 36, "Mellandelen med bas", "Basen klättrar från G till B i takt 35 och 36. Lyssna efter A♯, som leder upp till B."], [36, 40, "Den tidiga inledningen igen", "Bundet F♯ i höger. Vänster har ett C utan förtecken i takt 37, det ger en ny färg."], [41, 48, "Repris av mellandelen", "Nästan samma toner som takt 33–40. Kan du dem, är det här mest genomspelning."], [49, 52, "Violinerna tar över", "Temat ligger ännu en oktav upp. Vänster hand läser G-klav här och spelar det som var basstämma i takt 25–28, två oktaver högre."], [53, 56, "Sång i båda händerna", "Vänster hand är lika viktig som höger. Låt båda sjunga, men melodin lite starkare."], [57, 60, "Stegringen", "Vänster går från G i takt 57 till D i takt 60. Börja svagt och låt det växa i takt 60."], [60, 64, "Svagt igen", "Beethoven skriver crescendo och sedan plötsligt svagt i takt 61. Överdriv skillnaden."], [65, 72, "Sista varvet", "Samma toner som takt 57–64, utom de sista. Spela hela vägen till slutet utan stopp."]]}</miscellaneous-field></miscellaneous></identification>
   <defaults>
     <scaling>
       <millimeters>7</millimeters>
@@ -23,12 +23,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P73e811dc72b45d278849230696721439">
+    <score-part id="P8c79e66381dd0353b7e5d3f621f9a751">
       <part-name />
     </score-part>
   </part-list>
   
-  <part id="P73e811dc72b45d278849230696721439">
+  <part id="P8c79e66381dd0353b7e5d3f621f9a751">
     
     <measure implicit="no" number="1">
       <attributes>
@@ -76,7 +76,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -156,7 +156,7 @@
     </measure>
     
     <measure implicit="no" number="2">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>3</octave>
@@ -256,7 +256,7 @@
     </measure>
     
     <measure implicit="no" number="3">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -336,7 +336,7 @@
     </measure>
     
     <measure implicit="no" number="4">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -364,7 +364,7 @@
           <slur number="4" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -418,7 +418,7 @@
     </measure>
     
     <measure implicit="no" number="5">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -498,7 +498,7 @@
     </measure>
     
     <measure implicit="no" number="6">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>3</octave>
@@ -598,7 +598,7 @@
     </measure>
     
     <measure implicit="no" number="7">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -678,7 +678,7 @@
     </measure>
     
     <measure implicit="no" number="8">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -705,7 +705,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -758,7 +758,7 @@
     </measure>
     
     <measure implicit="no" number="9">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -771,7 +771,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -838,7 +838,7 @@
     </measure>
     
     <measure implicit="no" number="10">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -876,7 +876,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -968,7 +968,7 @@
     </measure>
     
     <measure implicit="no" number="11">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1006,7 +1006,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1017,7 +1017,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1104,7 +1104,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -1127,7 +1127,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>2</octave>
@@ -1140,7 +1140,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1221,7 +1221,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1331,7 +1331,7 @@
     </measure>
     
     <measure implicit="no" number="14">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>3</octave>
@@ -1431,7 +1431,7 @@
     </measure>
     
     <measure implicit="no" number="15">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -1511,7 +1511,7 @@
     </measure>
     
     <measure implicit="no" number="16">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1538,7 +1538,7 @@
           <slur number="4" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -1591,7 +1591,7 @@
     </measure>
     
     <measure implicit="no" number="17">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1604,7 +1604,7 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1671,7 +1671,7 @@
     </measure>
     
     <measure implicit="no" number="18">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1709,7 +1709,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1801,7 +1801,7 @@
     </measure>
     
     <measure implicit="no" number="19">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1839,7 +1839,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -1850,7 +1850,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -1937,7 +1937,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -1960,7 +1960,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>2</octave>
@@ -1973,7 +1973,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2054,7 +2054,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2164,7 +2164,7 @@
     </measure>
     
     <measure implicit="no" number="22">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>3</octave>
@@ -2264,7 +2264,7 @@
     </measure>
     
     <measure implicit="no" number="23">
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -2344,7 +2344,7 @@
     </measure>
     
     <measure implicit="no" number="24">
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>3</octave>
@@ -2371,7 +2371,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>3</octave>
@@ -2453,18 +2453,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2478,14 +2467,7 @@
           <slur number="1" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -2542,14 +2524,7 @@
     </measure>
     
     <measure implicit="no" number="26">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -2562,18 +2537,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -2583,14 +2547,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2601,18 +2558,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -2683,14 +2629,7 @@
     </measure>
     
     <measure implicit="no" number="27">
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -2703,27 +2642,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <offset sound="yes">-10080</offset>
-        <staff>1</staff>
-      </harmony>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -2733,14 +2652,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2811,14 +2723,7 @@
     </measure>
     
     <measure implicit="no" number="28">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2832,19 +2737,7 @@
           <slur number="4" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -2857,18 +2750,7 @@
           <slur number="4" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -2878,14 +2760,6 @@
         <type>half</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <offset sound="yes">-10080</offset>
-        <staff>1</staff>
-      </harmony>
       <backup>
         <duration>40320</duration>
       </backup>
@@ -2941,18 +2815,7 @@
     </measure>
     
     <measure implicit="no" number="29">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -2966,14 +2829,7 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3028,14 +2884,7 @@
     </measure>
     
     <measure implicit="no" number="30">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -3048,18 +2897,7 @@
           <slur number="6" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3069,14 +2907,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3087,18 +2918,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3169,14 +2989,7 @@
     </measure>
     
     <measure implicit="no" number="31">
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -3189,19 +3002,6 @@
           <slur number="1" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <offset sound="yes">-10080</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -3326,18 +3126,7 @@
     </measure>
     
     <measure implicit="no" number="32">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3351,14 +3140,6 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <offset sound="yes">-5040</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -3372,19 +3153,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -3451,18 +3220,7 @@
     </measure>
     
     <measure implicit="no" number="33">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <inversion>3</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3475,18 +3233,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3497,14 +3244,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -3556,19 +3296,7 @@
     </measure>
     
     <measure implicit="no" number="34">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3606,14 +3334,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3695,18 +3416,7 @@
     </measure>
     
     <measure implicit="no" number="35">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3744,19 +3454,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="m">minor</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3767,20 +3465,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>dominant</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><bass><bass-step>A</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3843,14 +3528,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -3863,19 +3541,7 @@
           <slur number="6" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3898,14 +3564,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3969,18 +3628,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4009,14 +3657,7 @@
           <slur number="1" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -4026,18 +3667,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>dominant</kind>
-        <inversion>3</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="7">dominant</kind><bass><bass-step>C</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -4085,14 +3715,7 @@
     </measure>
     
     <measure implicit="no" number="38">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -4105,18 +3728,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -4126,14 +3738,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4144,18 +3749,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4227,14 +3821,7 @@
     </measure>
     
     <measure implicit="no" number="39">
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -4247,19 +3834,6 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <offset sound="yes">-10080</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -4384,18 +3958,7 @@
     </measure>
     
     <measure implicit="no" number="40">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4409,14 +3972,6 @@
           <slur number="4" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <offset sound="yes">-5040</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -4430,19 +3985,7 @@
           <slur number="4" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -4506,18 +4049,7 @@
     </measure>
     
     <measure implicit="no" number="41">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <inversion>3</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4530,18 +4062,7 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4552,14 +4073,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -4614,19 +4128,7 @@
     </measure>
     
     <measure implicit="no" number="42">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4664,14 +4166,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4753,18 +4248,7 @@
     </measure>
     
     <measure implicit="no" number="43">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4802,19 +4286,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="m">minor</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4825,20 +4297,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>dominant</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><bass><bass-step>A</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4901,14 +4360,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -4921,18 +4373,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4942,19 +4383,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>3</octave>
@@ -4967,14 +4396,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5038,18 +4460,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>2</inversion>
-        <bass>
-          <bass-step>A</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>A</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5078,14 +4489,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -5095,18 +4499,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>dominant</kind>
-        <inversion>3</inversion>
-        <bass>
-          <bass-step>C</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="7">dominant</kind><bass><bass-step>C</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -5154,14 +4547,7 @@
     </measure>
     
     <measure implicit="no" number="46">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -5174,18 +4560,7 @@
           <slur number="4" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>B</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><bass><bass-step>B</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -5195,14 +4570,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5213,18 +4581,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -5296,14 +4653,7 @@
     </measure>
     
     <measure implicit="no" number="47">
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -5316,19 +4666,6 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <offset sound="yes">-10080</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -5453,18 +4790,7 @@
     </measure>
     
     <measure implicit="no" number="48">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>G</bass-step>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m">minor</kind><bass><bass-step>G</bass-step></bass><staff>1</staff></harmony><harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -5478,14 +4804,6 @@
           <slur number="6" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <offset sound="yes">-5040</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -5499,19 +4817,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <inversion>1</inversion>
-        <bass>
-          <bass-step>F</bass-step>
-          <bass-alter>1</bass-alter>
-        </bass>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><bass><bass-step>F</bass-step><bass-alter>1</bass-alter></bass><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -5618,14 +4924,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5700,14 +4999,7 @@
     </measure>
     
     <measure implicit="no" number="50">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -5720,14 +5012,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -5737,14 +5022,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5755,14 +5033,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -5833,14 +5104,7 @@
     </measure>
     
     <measure implicit="no" number="51">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -5853,14 +5117,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -5870,14 +5127,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5948,14 +5198,7 @@
     </measure>
     
     <measure implicit="no" number="52">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><harmony placement="above"><root><root-step>A</root-step></root><kind text="">major</kind><offset>10080</offset><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -5970,14 +5213,6 @@
           <slur number="4" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>major</kind>
-        <offset sound="yes">-5040</offset>
-        <staff>1</staff>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -6056,14 +5291,7 @@
     </measure>
     
     <measure implicit="no" number="53">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -6132,14 +5360,7 @@
     </measure>
     
     <measure implicit="no" number="54">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -6152,14 +5373,7 @@
           <slur number="6" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -6169,14 +5383,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -6187,14 +5394,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6265,14 +5465,7 @@
     </measure>
     
     <measure implicit="no" number="55">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -6285,14 +5478,7 @@
           <slur number="1" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6416,14 +5602,7 @@
     </measure>
     
     <measure implicit="no" number="56">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6450,14 +5629,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -6524,14 +5696,7 @@
     </measure>
     
     <measure implicit="no" number="57">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6544,14 +5709,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -6614,14 +5772,7 @@
     </measure>
     
     <measure implicit="no" number="58">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6659,14 +5810,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -6748,14 +5892,7 @@
     </measure>
     
     <measure implicit="no" number="59">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6793,14 +5930,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -6811,15 +5941,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6896,14 +6018,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -6916,13 +6031,7 @@
           <slur number="6" type="start" />
         </notations>
       </note>
-      <direction placement="above">
-        <direction-type>
-          <words>C♯°</words>
-        </direction-type>
-        <staff>1</staff>
-      </direction>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step><root-alter>1</root-alter></root><kind text="°">diminished</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -6932,14 +6041,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -6952,14 +6054,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7026,14 +6121,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7062,14 +6150,7 @@
           <slur number="1" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -7079,14 +6160,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -7133,14 +6207,7 @@
     </measure>
     
     <measure implicit="no" number="62">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -7153,14 +6220,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -7170,14 +6230,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7188,14 +6241,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7267,14 +6313,7 @@
     </measure>
     
     <measure implicit="no" number="63">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -7287,14 +6326,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7418,14 +6450,7 @@
     </measure>
     
     <measure implicit="no" number="64">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7452,14 +6477,7 @@
           <slur number="4" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -7526,14 +6544,7 @@
     </measure>
     
     <measure implicit="no" number="65">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7546,14 +6557,7 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7616,14 +6620,7 @@
     </measure>
     
     <measure implicit="no" number="66">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7661,14 +6658,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7750,14 +6740,7 @@
     </measure>
     
     <measure implicit="no" number="67">
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7795,14 +6778,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -7813,15 +6789,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>F</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>F</root-step><root-alter>1</root-alter></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7898,14 +6866,7 @@
         </direction-type>
         <staff>1</staff>
       </direction>
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m">minor</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -7918,13 +6879,7 @@
           <slur number="2" type="start" />
         </notations>
       </note>
-      <direction placement="above">
-        <direction-type>
-          <words>C♯°</words>
-        </direction-type>
-        <staff>1</staff>
-      </direction>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step><root-alter>1</root-alter></root><kind text="°">diminished</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -7934,14 +6889,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -7954,14 +6902,7 @@
           <slur number="2" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -8028,14 +6969,7 @@
         <staff>1</staff>
         <sound dynamics="44" />
       </direction>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -8064,14 +6998,7 @@
           <slur number="3" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>C</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -8081,14 +7008,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -8135,14 +7055,7 @@
     </measure>
     
     <measure implicit="no" number="70">
-      <harmony>
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>B</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -8155,14 +7068,7 @@
           <slur number="4" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>G</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>G</step>
           <octave>5</octave>
@@ -8172,14 +7078,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -8190,14 +7089,7 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -8269,14 +7161,7 @@
     </measure>
     
     <measure implicit="no" number="71">
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -8289,14 +7174,7 @@
           <slur number="5" type="start" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>E</root-step>
-        </root>
-        <kind>minor-seventh</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>E</root-step></root><kind text="m7">minor-seventh</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -8420,14 +7298,7 @@
     </measure>
     
     <measure implicit="no" number="72">
-      <harmony>
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind>dominant</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -8454,14 +7325,7 @@
           <slur number="6" type="stop" />
         </notations>
       </note>
-      <harmony>
-        <root>
-          <root-step>D</root-step>
-        </root>
-        <kind>major</kind>
-        <staff>1</staff>
-      </harmony>
-      <note>
+      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>

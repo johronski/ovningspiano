@@ -572,7 +572,7 @@ async function musicxml(xml,filename){
     D:{notes:ord.map(i=>notes[i]),xy:ord.map(i=>[f1(xy[i][0]),f1(xy[i][1]-pages[xy[i][2]].top+up)]),x:x.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,f1(v)]))),sys:sys.map(s=>({...s,w:f1(s.w),bl:s.bl.map(f1)})),bars,gr,end,H:f1(H),bpm:hasTempo&&tempo>10&&tempo<400?Math.round(tempo):90,upp}}}
 
 /* låtarna i MED följer med appen. Höj rev när filen ändras, så ritas en sparad kopia om. Markeringarna ligger för sig och påverkas inte */
-const MED=[{id:"mansken-original",titel:"Månskenssonaten (original)",fil:"noter/manskenssonaten-original.musicxml",rev:2},{id:"freude-original",titel:"An die Freude (original)",fil:"noter/an-die-freude-original.musicxml",rev:1}],med=id=>MED.find(m=>m.id===id);
+const MED=[{id:"mansken-original",titel:"Månskenssonaten (original)",fil:"noter/manskenssonaten-original.musicxml",rev:2},{id:"freude-original",titel:"An die Freude (original)",fil:"noter/an-die-freude-original.musicxml",rev:2}],med=id=>MED.find(m=>m.id===id);
 async function inbyggd(m){let r;for(const f of[m.fil+"?"+m.rev,m.fil])if(!r?.ok)try{r=await fetch(f)}catch{}if(!r?.ok)throw new Fel("Låten kunde inte hämtas. Den behöver nät första gången.");const p=await musicxml(await r.text(),m.fil);p.rev=m.rev;await put(p,"p:"+p.id);return p}
 async function valjInbyggd(m){if(busy)return;busy=true;tell("Ritar noterna…");await new Promise(r=>setTimeout(r,60));
   try{const p=await inbyggd(m);await put(p.id,"nu");scrollTo(0,0);location.reload()}catch(e){busy=false;tell(e instanceof Fel?e.message:"Låten gick inte att öppna.");if(!(e instanceof Fel))console.error(e)}}
