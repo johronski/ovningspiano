@@ -33,7 +33,8 @@ h1{font:500 22px/1.1 Spectral,Georgia,serif;margin:0;flex:1}
 #cur{position:absolute;top:0;height:100%;width:16px;margin-left:-8px;background:rgba(255,190,60,.38);pointer-events:none;border-radius:4px}
 #fall{flex:1;position:relative;min-height:230px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#msg{position:absolute;left:16px;top:10px;right:16px;font-weight:500;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg)}
+#tn{position:absolute;right:12px;top:8px;padding:3px 10px;border-radius:8px;background:var(--pan);border:1px solid var(--line);font:500 20px/1.3 Spectral,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+#msg{position:absolute;left:16px;top:10px;right:124px;font-weight:500;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg)}
 #res{flex:1;min-height:230px;padding:14px 16px;border-top:3px solid var(--ink);width:100%;max-width:820px;margin:0 auto}
 #res h2{font-size:24px;line-height:1.15;margin:0 0 6px}#res p{margin:0 0 10px}
 #res ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -83,7 +84,7 @@ main p{margin:0 0 14px;max-width:62ch}
 <section id="stage" hidden>
 <header><h1><button id="tb" aria-haspopup="dialog" aria-label="Byt låt"><span id="ti"></span></button></h1><button id="toplan">Övningsplan</button></header>
 <div id="score" tabindex="0" aria-label="Notbild"><div id="strip"><div id="cur"></div></div></div>
-<div id="fall"><canvas id="cv" aria-label="Fallande noter och klaviatur"></canvas><div id="msg" aria-live="polite"></div></div>
+<div id="fall"><canvas id="cv" aria-label="Fallande noter och klaviatur"></canvas><div id="msg" aria-live="polite"></div><div id="tn"></div></div>
 <div id="res" hidden aria-live="polite"></div>
 <div id="ctl">
  <div class="row"><button id="prev" aria-label="Föregående avsnitt">‹</button><select id="part" aria-label="Avsnitt" style="flex:1"></select><button id="next" aria-label="Nästa avsnitt">›</button></div>
@@ -209,6 +210,7 @@ function draw(){
     if(o&&o[1]&&blk)tag(x+w/2,F+hh-5,o[3]?COL[o[0]]:{R:"#915542",L:"#367c76"}[o[0]],o[2],Math.max(11,Math.min(17,ww*.8)),o[3]?undefined:"#f3efdd");else if(o&&o[1]){g.fillStyle="#0e2a32";g.font=`700 ${Math.min(17,w*.8)}px "Alegreya Sans",sans-serif`;g.fillText(o[2],x+w/2,F+hh-9,w-1)}}
   for(const m of down.keys())if(kx[m]){const[x,w]=kx[m],hh=isB(m)?K*.62:K;g.fillStyle="#ffbe3c";g.beginPath();g.arc(x+w/2,F+hh-(isB(m)?9:26),Math.min(8,w*.38),0,7);g.fill()}
   g.fillStyle="#f3efdd";g.fillRect(0,F-2,W,2);
+  const tn="Takt "+lbl(Math.max(st.from,Math.min(st.to,bar(pos))));if($("tn").textContent!==tn)$("tn").textContent=tn;
   const cx=xAt(pos);$("cur").style.left=cx+"px";
   if(Date.now()-userScroll>2500){const w=score.clientWidth,want=Math.max(0,cx-w*.35);const d=want-score.scrollLeft;if(Math.abs(d)>1)score.scrollLeft+=playing&&Math.abs(d)<w?d*.12+Math.sign(d)*.5:d}
 }
@@ -246,7 +248,7 @@ const SPEL=new Map,PEDAL=p.id.startsWith("mansken");{
 const langd=n=>{const q=SPEL.get(n);return q.d*spt()+(q.om?0:PEDAL?.12:.07)};
 const live=new Set;
 function hush(){for(const e of live){try{e.gain.cancelScheduledValues(ac.currentTime);e.gain.setTargetAtTime(0,ac.currentTime,.04)}catch{}}}
-function click(t,hi){const o=ac.createOscillator(),e=ac.createGain();o.type="triangle";o.frequency.value=hi?1500:1000;e.gain.setValueAtTime(.35,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(e).connect(master);o.start(t);o.stop(t+.06)}
+function click(t,hi){const o=ac.createOscillator(),e=ac.createGain();o.type="triangle";o.frequency.value=hi?1500:1000;e.gain.setValueAtTime(.35,t);e.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(e).connect(master);o.start(t);o.stop(t+.06);live.add(e);o.onended=()=>live.delete(e)}
 const heard=n=>st.snd==="all"||st.snd==="mine"&&mine(n)||st.snd==="other"&&!mine(n);
 const vol=n=>SPEL.get(n).v*(st.snd==="all"||SPEL.get(n).mel?1:1.3);
 
@@ -256,7 +258,7 @@ function build(a){evs=[];for(const n of N)if(n[0]>=a&&n[0]<t1())evs.push([n[0],n
 function play(){
   if(drag){cancelAnimationFrame(fling);settle()}audio();if(pos<t0()||pos>=t1()-1)pos=t0();userScroll=0;build(pos);
   const s=ac.currentTime+.12;const bt=beat(bar(pos)),bm=bar(pos);let cn=Math.max(1,Math.round((BS[bm]-BS[bm-1])/bt));if(cn<3)cn=cn===1?3:4;for(let i=0;i<cn;i++)click(s+i*bt*spt(),!i);
-  last={time:s,tick:pos-cn*bt};anchors=[{...last,spt:spt()}];playing=true;ui();timer=setInterval(sched,25);sched();requestAnimationFrame(loop);
+  last={time:s+cn*bt*spt(),tick:pos};anchors=[{...last,spt:spt()}];playing=true;ui();timer=setInterval(sched,25);sched();requestAnimationFrame(loop);
   try{navigator.wakeLock?.request("screen").then(w=>lock=w,()=>{})}catch{}}
 let lock;
 function sched(){
@@ -267,7 +269,7 @@ function sched(){
     const[t,n]=evs[ei],w=last.time+(t-last.tick)*spt();if(w>ac.currentTime+.2)return;
     if(w>ac.currentTime-.05){if(n){if(heard(n))tone(n[2],Math.max(w,ac.currentTime),langd(n),vol(n))}else if(st.met)click(Math.max(w,ac.currentTime),BS.includes(t))}
     last={time:w,tick:t};ei++}}
-function loop(){if(!playing)return;const c=ac.currentTime;while(anchors.length>1&&anchors[1].time<=c)anchors.shift();const a=anchors[0];pos=Math.min(t1(),a.tick+(c-a.time)/a.spt);draw();requestAnimationFrame(loop)}
+function loop(){if(!playing)return;const c=ac.currentTime;while(anchors.length>1&&anchors[1].time<=c)anchors.shift();const a=anchors[0];pos=Math.min(t1(),a.tick+Math.max(0,c-a.time)/a.spt);draw();requestAnimationFrame(loop)}
 function stop(){if(!playing)return;playing=false;clearInterval(timer);hush();lock?.release?.();lock=null;pos=Math.max(t0(),Math.min(pos,t1()-1));pos=beatAt(pos);ui();draw()}
 function setBpm(v){st.bpm=v;if(playing){anchors.push({...last,spt:spt()})}showBpm();store.put()}
 const showBpm=()=>{$("bpm").value=st.bpm;$("bo").textContent=Math.round(st.bpm*U)+" av "+Math.round(FULL*U)};
@@ -406,10 +408,10 @@ function example(){const o=[];let t=0;const sp=5000/(FULL*.6);for(const n of N)i
 
 /* kontroller */
 function custom(){st.part=PARTS.findIndex(p=>p[0]===st.from&&p[1]===st.to);if(st.part<0)st.part=0,isCustom=true;else isCustom=false;range()}
-let isCustom=false;
+let isCustom=false;const hela=()=>isCustom&&st.from===1&&st.to===NB,bladdra=d=>setPart(hela()?(d>0?0:-1):st.part+d);
 function range(keep){rec=[];clearResult();pos=keep??t0();store.put();fillPart();$("fr").value=st.from;$("to").value=st.to;dimBars();layKeys();syncStep();userScroll=0;draw();plan()}
 function setPart(i){if(drag){cancelAnimationFrame(fling);settle()}stop();st.part=(i+PARTS.length)%PARTS.length;[st.from,st.to]=PARTS[st.part];isCustom=false;range()}
-function fillPart(){$("part").innerHTML=(isCustom?`<option value="-1">Takt ${lbl(st.from)}–${lbl(st.to)}, eget urval</option>`:"")+PARTS.map((p,i)=>`<option value="${i}">Takt ${lbl(p[0])}–${lbl(p[1])}, ${ESC(p[2].toLowerCase())}</option>`).join("");$("part").value=isCustom?-1:st.part}
+function fillPart(){$("part").innerHTML=(PARTS.some(p=>p[0]===1&&p[1]===NB)?"":`<option value="all">Hela stycket, takt ${lbl(1)}–${lbl(NB)}</option>`)+(isCustom&&!hela()?`<option value="-1">Takt ${lbl(st.from)}–${lbl(st.to)}, eget urval</option>`:"")+PARTS.map((p,i)=>`<option value="${i}">Takt ${lbl(p[0])}–${lbl(p[1])}, ${ESC(p[2].toLowerCase())}</option>`).join("");$("part").value=hela()?"all":isCustom?-1:st.part}
 function ui(){
   const S_=st.mode==="S",E_=st.mode==="E",now_=[...new Set(N.filter(n=>n[0]===steps[si]&&mine(n)).map(n=>n[3]))].join(" och ");for(const[i,v]of[["hL","L"],["hB","B"],["hR","R"]])$(i).setAttribute("aria-pressed",st.hand===v);
   $("mP").setAttribute("aria-pressed",!S_&&!E_);$("mE").setAttribute("aria-pressed",E_);$("midi").hidden=!(S_||E_);$("midi").textContent=midiIn?"Piano anslutet":"Anslut piano";$("midi").setAttribute("aria-pressed",!!midiIn);$("demo").hidden=!E_||!!midiIn;$("go").hidden=E_&&!midiIn;$("res").hidden=!(E_&&result);$("fall").hidden=E_&&!!result;$("mS").setAttribute("aria-pressed",S_);
@@ -441,8 +443,8 @@ const drop=e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.on){drag=null;ret
   if(Math.abs(v)<.1)settle();else fling=requestAnimationFrame(glide)};
 addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
 fall.onclick=()=>{if(moved){moved=false;return}if(st.mode==="S")go(1,!!(stream||midiIn))};
-$("prev").onclick=()=>setPart(st.part-1);$("next").onclick=()=>setPart(st.part+1);
-$("part").onchange=e=>{if(+e.target.value>=0)setPart(+e.target.value)};
+$("prev").onclick=()=>bladdra(-1);$("next").onclick=()=>bladdra(1);
+$("part").onchange=e=>{if(e.target.value==="all"){if(drag){cancelAnimationFrame(fling);settle()}stop();st.from=1;st.to=NB;custom()}else if(+e.target.value>=0)setPart(+e.target.value)};
 $("bpm").oninput=e=>setBpm(+e.target.value);
 $("snd").onchange=e=>{st.snd=e.target.value;store.put()};
 for(const k of["met","up"])$(k).onchange=e=>{st[k]=e.target.checked;store.put()};
