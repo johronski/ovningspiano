@@ -15,7 +15,7 @@
       <supports element="stem" type="yes" />
       <supports element="accidental" type="yes" />
     </encoding>
-  <miscellaneous><miscellaneous-field name="ovningspiano">{"id": "freude-original", "title": "An die Freude (original)", "note": "Temat ur nionde symfonin, sats 4: de tre första gångerna det spelas, 72 takter. Överfört från orkesterpartituret till två händer, med en stämma i varje hand. Alla toner är Beethovens, men flera stämmor är utelämnade. Ackorden är tillagda. De är förenklade för att visa temats mönster och följer inte alltid den skrivna basstämman. Källa: OpenScore Orchestra, CC0.", "parts": [[1, 4, "Temat börjar", "Båda händerna spelar samma melodi med en oktav emellan, som cellorna och basarna gör. Öva en hand i taget. Melodin går nästan bara stegvis."], [5, 8, "Samma fras, nytt slut", "Bara sista takten skiljer sig från takt 4: här landar melodin på D."], [9, 12, "Mellandelen", "Åttondelarna F♯–G i takt 10 och 11 är det svåra, ta dem långsamt. I takt 12 hoppar melodin ner till A och upp till F♯."], [12, 16, "Den tidiga inledningen", "F♯ på sista slaget i takt 12 är bundet till takt 13. Temat börjar alltså ett slag för tidigt. Håll kvar tonen och räkna högt."], [17, 24, "Mellandelen en gång till", "Samma toner som takt 9–16. Spela dem utan att stanna mellan raderna."], [25, 28, "Två olika stämmor", "Höger hand har temat en oktav högre. Vänster får en egen basstämma, så öva den ensam tills den sitter."], [29, 32, "Basen vandrar", "I takt 31 går vänster hand ner i åttondelar medan melodin ligger lugnt. Öva takt 31 för sig."], [33, 36, "Mellandelen med bas", "Basen klättrar från G till B i takt 35 och 36. Lyssna efter A♯, som leder upp till B."], [36, 40, "Den tidiga inledningen igen", "Bundet F♯ i höger. Vänster har ett C utan förtecken i takt 37, det ger en ny färg."], [41, 48, "Repris av mellandelen", "Nästan samma toner som takt 33–40. Kan du dem, är det här mest genomspelning."], [49, 52, "Violinerna tar över", "Temat ligger ännu en oktav upp. Vänster hand läser G-klav här och spelar det som var basstämma i takt 25–28, två oktaver högre."], [53, 56, "Sång i båda händerna", "Vänster hand är lika viktig som höger. Låt båda sjunga, men melodin lite starkare."], [57, 60, "Stegringen", "Vänster går från G i takt 57 till D i takt 60. Börja svagt och låt det växa i takt 60."], [60, 64, "Svagt igen", "Beethoven skriver crescendo och sedan plötsligt svagt i takt 61. Överdriv skillnaden."], [65, 72, "Sista varvet", "Samma toner som takt 57–64, utom de sista. Spela hela vägen till slutet utan stopp."]]}</miscellaneous-field></miscellaneous></identification>
+  <miscellaneous><miscellaneous-field name="ovningspiano">{"id": "freude-original", "title": "An die Freude (original)", "note": "Temat ur nionde symfonin, sats 4: de tre första gångerna det spelas, 72 takter. Överfört från orkesterpartituret till två händer, med en stämma i varje hand. Alla toner är Beethovens, men flera stämmor är utelämnade. Ackorden är tillagda. De är förenklade för att visa temats mönster och följer inte alltid den skrivna basstämman. Parentes betyder att Beethovens egen harmoni är en annan just där. Källa: OpenScore Orchestra, CC0.", "parts": [[1, 4, "Temat börjar", "Båda händerna spelar samma melodi med en oktav emellan, som cellorna och basarna gör. Öva en hand i taget. Melodin går nästan bara stegvis."], [5, 8, "Samma fras, nytt slut", "Bara sista takten skiljer sig från takt 4: här landar melodin på D."], [9, 12, "Mellandelen", "Åttondelarna F♯–G i takt 10 och 11 är det svåra, ta dem långsamt. I takt 12 hoppar melodin ner till A och upp till F♯."], [12, 16, "Den tidiga inledningen", "F♯ på sista slaget i takt 12 är bundet till takt 13. Temat börjar alltså ett slag för tidigt. Håll kvar tonen och räkna högt."], [17, 24, "Mellandelen en gång till", "Samma toner som takt 9–16. Spela dem utan att stanna mellan raderna."], [25, 28, "Två olika stämmor", "Höger hand har temat en oktav högre. Vänster får en egen basstämma, så öva den ensam tills den sitter."], [29, 32, "Basen vandrar", "I takt 31 går vänster hand ner i åttondelar medan melodin ligger lugnt. Öva takt 31 för sig."], [33, 36, "Mellandelen med bas", "Basen klättrar från G till B i takt 35 och 36. Lyssna efter A♯, som leder upp till B."], [36, 40, "Den tidiga inledningen igen", "Bundet F♯ i höger. Vänster har ett C utan förtecken i takt 37, det ger en ny färg."], [41, 48, "Repris av mellandelen", "Nästan samma toner som takt 33–40. Kan du dem, är det här mest genomspelning."], [49, 52, "Violinerna tar över", "Temat ligger ännu en oktav upp. Vänster hand läser G-klav här och spelar det som var basstämma i takt 25–28, två oktaver högre."], [53, 56, "Sång i båda händerna", "Vänster hand är lika viktig som höger. Låt båda sjunga, men melodin lite starkare."], [57, 60, "Stegringen", "Vänster går från G i takt 57 till D i takt 60. Börja svagt och låt det växa i takt 60."], [60, 64, "Svagt igen", "Beethoven skriver crescendo och sedan plötsligt svagt i takt 61. Överdriv skillnaden."], [65, 72, "Sista varvet", "Samma toner som takt 57–64, utom de sista. Spela hela vägen till slutet utan stopp."]]}</miscellaneous-field></miscellaneous></identification>
   <defaults>
     <scaling>
       <millimeters>7</millimeters>
@@ -23,12 +23,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P824ae73b99bcd29c92967f4777905274">
+    <score-part id="P65f17e75ef0ed0fc9742cadef1ba24d4">
       <part-name />
     </score-part>
   </part-list>
   
-  <part id="P824ae73b99bcd29c92967f4777905274">
+  <part id="P65f17e75ef0ed0fc9742cadef1ba24d4">
     
     <measure implicit="no" number="1">
       <attributes>
@@ -2524,7 +2524,7 @@
     </measure>
     
     <measure implicit="no" number="26">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -2884,7 +2884,7 @@
     </measure>
     
     <measure implicit="no" number="30">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -3416,7 +3416,7 @@
     </measure>
     
     <measure implicit="no" number="35">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -3454,7 +3454,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(D">D</root-step></root><kind text=")">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -3715,7 +3715,7 @@
     </measure>
     
     <measure implicit="no" number="38">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -4248,7 +4248,7 @@
     </measure>
     
     <measure implicit="no" number="43">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>E</step>
           <octave>4</octave>
@@ -4286,7 +4286,7 @@
         <staff>1</staff>
         <beam number="1">end</beam>
       </note>
-      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(D">D</root-step></root><kind text=")">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -4547,7 +4547,7 @@
     </measure>
     
     <measure implicit="no" number="46">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -4999,7 +4999,7 @@
     </measure>
     
     <measure implicit="no" number="50">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -5360,7 +5360,7 @@
     </measure>
     
     <measure implicit="no" number="54">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -5465,7 +5465,7 @@
     </measure>
     
     <measure implicit="no" number="55">
-      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(D">D</root-step></root><kind text=")">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -6207,7 +6207,7 @@
     </measure>
     
     <measure implicit="no" number="62">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -6313,7 +6313,7 @@
     </measure>
     
     <measure implicit="no" number="63">
-      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(D">D</root-step></root><kind text=")">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -7055,7 +7055,7 @@
     </measure>
     
     <measure implicit="no" number="70">
-      <harmony placement="above"><root><root-step>A</root-step></root><kind text="7">dominant</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(A">A</root-step></root><kind text="7)">dominant</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>A</step>
           <octave>5</octave>
@@ -7161,7 +7161,7 @@
     </measure>
     
     <measure implicit="no" number="71">
-      <harmony placement="above"><root><root-step>D</root-step></root><kind text="">major</kind><staff>1</staff></harmony><note>
+      <harmony placement="above"><root><root-step text="(D">D</root-step></root><kind text=")">major</kind><staff>1</staff></harmony><note>
         <pitch>
           <step>D</step>
           <octave>5</octave>

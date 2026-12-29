@@ -1,5 +1,5 @@
 // Appen fungerar utan nät. Noterna och markeringarna ligger inte här utan i webbläsarens egen lagring.
-const PRE="ovningspiano-",CACHE=PRE+"41bfd154db",VRV=PRE+"verovio-6.5.0",FILES=["./", "manifest.webmanifest", "icons/192.png", "icons/512.png", "noter/an-die-freude-original.musicxml", "noter/manskenssonaten-original.musicxml", "fonts/alegreya-sans-400.woff2", "fonts/alegreya-sans-500.woff2", "fonts/alegreya-sans-700.woff2", "fonts/spectral-500.woff2"];
+const PRE="ovningspiano-",CACHE=PRE+"ac33afd43d",VRV=PRE+"verovio-6.5.0",FILES=["./", "manifest.webmanifest", "icons/192.png", "icons/512.png", "noter/an-die-freude-original.musicxml", "noter/manskenssonaten-original.musicxml", "fonts/alegreya-sans-400.woff2", "fonts/alegreya-sans-500.woff2", "fonts/alegreya-sans-700.woff2", "fonts/spectral-500.woff2"];
 // flygelljudet är också stort: det hämtas i bakgrunden, ligger kvar när appen uppdateras och får inte stoppa installationen. Byt nummer om ljuden byts
 const LJUD=PRE+"ljud-1",TONER=Array.from({length:30},(_,i)=>"ljud/"+(21+3*i)+".mp3");
 const hamtaLjud=async()=>{const c=await caches.open(LJUD);await Promise.all(TONER.map(async f=>{if(!await c.match(f)){const s=await fetch(f);if(s.ok)await c.put(f,s)}}))};
