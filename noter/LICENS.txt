@@ -5,3 +5,10 @@ Avskrift: Stewart Holmes, © 2007, Mutopia-2007/02/11-276, efter Berners utgåva
 Källa: https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/O27/moonlight/moonlight-lys/moonlight1-a4.ly
 Ändringar: omgjord från LilyPond till MusicXML 2026, utan fingersättning. Ackordbeteckningar, övningsavsnitt och övningstips är tillagda.
 Licens för både avskriften och den ändrade filen: Creative Commons Erkännande-DelaLika 2.5 (CC BY-SA 2.5), https://creativecommons.org/licenses/by-sa/2.5/
+
+an-die-freude-original.musicxml
+
+Ludwig van Beethoven: Symfoni nr 9, op. 125, sats 4, temat "An die Freude". Verket är fritt.
+Partitur: OpenScore Orchestra, CC0 1.0. Källa: https://github.com/MarkGotham/Hauptstimme (Beethoven_Op.125_4)
+Ändringar: utdrag på 72 takter, överfört till två händer 2026. Flera stämmor är utelämnade och slutet är anpassat. Ackordbeteckningar, övningsavsnitt och övningstips är tillagda.
+Licens för den ändrade filen: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
